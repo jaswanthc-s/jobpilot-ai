@@ -1,0 +1,24 @@
+[project]
+name = "jobpilot"
+version = "0.1.0"
+description = "Personal, local-first job discovery and application assistant"
+requires-python = ">=3.11"
+# Every dependency must ship a native win_arm64 wheel or be pure Python.
+dependencies = ["pydantic>=2.9"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+jobpilot = "jobpilot.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

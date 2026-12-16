@@ -1,0 +1,14 @@
+# Personal data never goes to Git
+data/
+config/settings.toml
+*.db
+*.db-*
+*.sqlite*
+*.pdf
+.env
+*.key
+*.pem
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/

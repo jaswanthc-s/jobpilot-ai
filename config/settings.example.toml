@@ -1,0 +1,32 @@
+# Copy to config/settings.toml (git-ignored) and edit.
+data_dir = "data"
+
+[run]
+paused = false
+dry_run = true              # never touches a live portal
+submission_enabled = false  # global kill switch for any real submission
+discovery_interval_hours = 2
+
+[search]
+max_required_years = 5
+primary_roles = ["AI Engineer", "Machine Learning Engineer", "Generative AI Engineer",
+  "Applied AI Engineer", "Agentic AI Engineer", "Forward Deployed Engineer"]
+related_roles = ["LLM Engineer", "AI Software Engineer", "AI Product Engineer",
+  "AI Solutions Engineer", "AI Deployment Engineer", "ML Platform Engineer",
+  "Founding AI Engineer", "AI Infrastructure Engineer", "MLOps Engineer"]
+excluded_title_terms = ["manager", "director", "team lead", "tech lead", "head of", "vp "]
+
+[locations]
+tier1 = ["Dallas", "Irving", "Plano", "Richardson", "Frisco"]
+tier2_state = "TX"
+tier3_remote_us = true
+
+[resume]
+approve_at = 85
+revise_at = 70
+max_revisions = 2
+
+[backup]
+# Folder inside your Google Drive for desktop sync folder, e.g. "G:/My Drive/JobPilotBackup"
+drive_folder = ""
+keep_snapshots = 14

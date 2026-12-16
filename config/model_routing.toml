@@ -1,0 +1,26 @@
+# Starting model and effort per task type. The pipeline asks jobpilot.routing
+# which level to use; Skills/subagents pass it to Claude Code. Level 0 = no AI.
+max_attempts = 3   # first try + at most two escalations
+
+[levels]
+0 = { model = "none",   effort = "none" }
+1 = { model = "haiku",  effort = "low" }
+2 = { model = "sonnet", effort = "medium" }
+3 = { model = "sonnet", effort = "high" }
+4 = { model = "opus",   effort = "medium" }
+5 = { model = "opus",   effort = "high" }
+
+[tasks]
+dedup = 0
+filter_rules = 0
+ranking = 0
+pdf_checks = 0
+filter_ambiguous = 1
+classify_email = 1
+extract_metadata = 1
+job_analysis = 2
+form_interpretation = 2
+resume_tailoring = 3
+resume_review = 2
+difficult_browser_flow = 3
+mismatch_investigation = 4
