@@ -280,3 +280,16 @@ def test_three_line_bullet_rejected(profile):
     s.experience[0].bullets[0].text = s.experience[0].bullets[0].text + " " + s.experience[0].bullets[0].text
     r = render(tailored_doc(profile, s))
     assert any("longer than 2 lines" in p for p in r.problems)
+
+
+def test_record_applied_by_hand(conn, setup, profile, tmp_path, monkeypatch):
+    from jobpilot import cli
+    settings, jid = setup
+    rp.build(conn, settings, jid, spec_from_facts(profile))
+    rp.evaluate(conn, settings, jid, 1, _ev(90))
+    cfg = tmp_path / "s.toml"
+    cfg.write_text(f'data_dir = "{settings.data_dir.as_posix()}"\n')
+    assert cli.main(["--config", str(cfg), "record-applied", jid, "--evidence", "confirmation email"]) == 0
+    assert store.get_job(conn, jid)["status"] == "APPLIED"
+    assert (next((settings.data_dir / "applications").glob(f"{jid}_*")) / "submitted_resume.pdf").exists()
+    assert cli.main(["--config", str(cfg), "record-applied", jid, "--evidence", "again"]) == 2

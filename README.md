@@ -38,6 +38,7 @@ pytest
 | `jobpilot add-linkedin URL --company … --title … --desc-file FILE` | Add a LinkedIn job from its link and pasted text |
 | `jobpilot linkedin-searches` | Print your two LinkedIn search links |
 | `jobpilot email setup` / `jobpilot email test` | Save the app password to Credential Manager / test read-only access |
+| `jobpilot record-applied JOB-… --evidence "…" [--unconfirmed]` | Record an application you submitted yourself (keeps the uploaded copy) |
 | `jobpilot jd JOB-…` | Job details; description wrapped as untrusted data |
 | `jobpilot analysis save JOB-… FILE` / `show JOB-…` | Store or show the job-analyst result (P1/P2/P3, fit check) |
 | `jobpilot resume facts` | Fact ids, skills, claimable skills, era dates for tailoring |

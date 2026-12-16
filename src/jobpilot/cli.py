@@ -59,6 +59,12 @@ def main(argv: list[str] | None = None) -> int:
     db_.add_argument("--no-browser", action="store_true")
     em = sub.add_parser("email", help="job inbox (read-only IMAP)")
     em.add_argument("action", choices=["setup", "test"])
+    ra = sub.add_parser("record-applied", help="record an application you submitted yourself")
+    ra.add_argument("job_id")
+    ra.add_argument("--evidence", required=True,
+                    help="what confirms it, e.g. 'Greenhouse confirmation email 2026-12-16 14:55'")
+    ra.add_argument("--unconfirmed", action="store_true",
+                    help="you clicked submit but saw no confirmation yet")
     jd = sub.add_parser("jd", help="job details and description (wrapped as untrusted data)")
     jd.add_argument("job_id")
     an = sub.add_parser("analysis", help="store or show a job-analyst result")
@@ -162,6 +168,28 @@ def main(argv: list[str] | None = None) -> int:
         job_id, is_new, qualified = discovery.ingest(conn, job, settings, discovery.load_skills(settings))
         row = store.get_job(conn, job_id)
         _out({"job_id": job_id, "new": is_new, "status": row["status"], "rank": row["rank_explanation"]})
+    elif a.cmd == "record-applied":
+        from urllib.parse import urlparse
+        job = store.get_job(conn, a.job_id)
+        if job is None:
+            _out({"error": f"unknown job {a.job_id}"})
+            return 1
+        if Status(job["status"]) == Status.RESUME_APPROVED:
+            store.transition(conn, a.job_id, Status.READY_TO_APPLY, actor="owner")
+        chk = artifacts.upload_check(conn, settings.data_dir, a.job_id)
+        if not chk.ok:
+            _out({"ok": False, "problems": chk.problems})
+            return 2
+        store.transition(conn, a.job_id, Status.APPLYING, actor="owner", evidence="applied by hand")
+        domain = urlparse(job["official_apply_url"] or "").netloc or None
+        app_id = store.start_application(conn, a.job_id, domain)
+        artifacts.keep_submitted_copy(settings.data_dir, a.job_id, chk.path)
+        conf = None if a.unconfirmed else {"evidence": a.evidence, "by": "owner, manual submission"}
+        status = store.mark_submitted(conn, app_id, conf)
+        if a.unconfirmed:
+            store.add_note(conn, a.job_id, f"owner: {a.evidence}", actor="owner")
+        _out({"ok": True, "job_id": a.job_id, "status": status, "resume_sha256": chk.sha256,
+              "uploaded_file": chk.path.name})
     elif a.cmd in ("jd", "analysis", "resume"):
         return _resume_cmds(a, conn, settings)
     elif a.cmd == "backup":
