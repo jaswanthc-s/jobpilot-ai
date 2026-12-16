@@ -273,3 +273,10 @@ def test_job_context_wraps_untrusted_text(conn, setup):
     _, jid = setup
     ctx = rp.job_context(conn, jid)
     assert ctx["description"].startswith(rp.UNTRUSTED_OPEN) and ctx["description"].endswith(rp.UNTRUSTED_CLOSE)
+
+
+def test_three_line_bullet_rejected(profile):
+    s = spec_from_facts(profile)
+    s.experience[0].bullets[0].text = s.experience[0].bullets[0].text + " " + s.experience[0].bullets[0].text
+    r = render(tailored_doc(profile, s))
+    assert any("longer than 2 lines" in p for p in r.problems)

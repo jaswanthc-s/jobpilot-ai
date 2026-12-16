@@ -32,6 +32,7 @@ BULLET_W = PAGE_W - MARGIN_X - BULLET_X
 
 NAME_SIZE, CONTACT_SIZE, HEAD_SIZE, SMALL = 15.0, 8.5, 9.5, 8.5
 MIN_FILL = 0.95          # below this the page counts as not full
+MAX_BULLET_LINES = 2     # experience bullets: one to two lines each
 ORPHAN_MAX_WORDS = 2     # a wrapped paragraph's last line needs more words than this
 
 FONT_STEPS = (9.0, 8.8, 8.6)      # body size; 9.0 matches the base resume
@@ -315,6 +316,9 @@ def render(doc: ResumeDoc) -> RenderResult:
         res.underfill_pt = (MIN_FILL - res.fill) * (PAGE_H - TOP - BOTTOM)
         res.problems.append(f"page is only {res.fill:.0%} full at maximum spacing: "
                             f"add about {int(res.underfill_pt // params.lead) + 1} lines of content")
+    long = [" ".join(lines)[:60] for r in w.roles for lines in r if len(lines) > MAX_BULLET_LINES]
+    if long:
+        res.problems.append(f"bullets longer than {MAX_BULLET_LINES} lines: " + "; ".join(long))
     if res.orphans:
         res.problems.append(f"{len(res.orphans)} paragraph(s) end with a one- or two-word line")
     if res.long_skill_lines:
