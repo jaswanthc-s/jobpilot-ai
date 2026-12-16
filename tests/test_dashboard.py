@@ -87,3 +87,20 @@ def test_resume_download_checks_folder_and_checksum(tmp_path):
     path.write_bytes(MINI_PDF + b"x")
     assert c.get(f"/job/{jid}/resume/1").status_code == 409
     assert c.get(f"/job/{jid}/resume/9").status_code == 404
+
+
+def test_ready_to_upload_button_stages_file(tmp_path):
+    from jobpilot import artifacts
+    from jobpilot.states import Status
+    from conftest import MINI_PDF
+    c, conn, s = client(tmp_path)
+    jid = store.insert_job(conn, make_job())
+    for st in (Status.QUALIFIED, Status.ANALYZED, Status.RESUME_GENERATED):
+        store.transition(conn, jid, st)
+    rid = artifacts.save_resume_version(conn, s.data_dir, jid, MINI_PDF)
+    artifacts.approve_and_pin(conn, s.data_dir, rid, "Alex_Acme.pdf")
+    store.transition(conn, jid, Status.RESUME_APPROVED)
+    assert f"/job/{jid}/ready" in c.get(f"/job/{jid}").text
+    r = c.post(f"/job/{jid}/ready", follow_redirects=False)
+    assert r.status_code == 303 and "Ready" in r.headers["location"]
+    assert (s.data_dir / "upload" / "Alex_Acme.pdf").read_bytes() == MINI_PDF

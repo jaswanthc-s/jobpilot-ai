@@ -113,3 +113,35 @@ def test_submitted_copy_never_overwritten(conn, data_dir):
     artifacts.keep_submitted_copy(data_dir, jid, path)
     with pytest.raises(FileExistsError):
         artifacts.keep_submitted_copy(data_dir, jid, path)
+
+
+def test_stage_for_upload_keeps_only_this_jobs_resume(conn, data_dir):
+    a = ready_job(conn, data_dir, source_job_id="A", company="Alpha")
+    b = ready_job(conn, data_dir, source_job_id="B", company="Beta")
+    ra = artifacts.stage_for_upload(conn, data_dir, a)
+    assert ra.ok, ra.problems
+    rb = artifacts.stage_for_upload(conn, data_dir, b)
+    assert rb.ok, rb.problems
+    folder = data_dir / artifacts.UPLOAD_FOLDER
+    pdfs = list(folder.glob("*.pdf"))
+    assert pdfs == [rb.path]                     # job A's copy was cleared
+    assert rb.path.read_bytes().endswith(b.encode())
+    assert b in (folder / "FOR_JOB.txt").read_text()
+
+
+def test_stage_for_upload_refuses_tampered_resume(conn, data_dir):
+    jid = ready_job(conn, data_dir)
+    artifacts.upload_check(conn, data_dir, jid).path.write_bytes(MINI_PDF + b"edited")
+    r = artifacts.stage_for_upload(conn, data_dir, jid)
+    assert not r.ok and not list((data_dir / artifacts.UPLOAD_FOLDER).glob("*.pdf"))
+
+
+def test_stage_for_upload_works_right_after_approval(conn, data_dir):
+    jid = store.insert_job(conn, make_job())
+    for s in (Status.QUALIFIED, Status.ANALYZED, Status.RESUME_GENERATED):
+        store.transition(conn, jid, s)
+    rid = artifacts.save_resume_version(conn, data_dir, jid, MINI_PDF)
+    artifacts.approve_and_pin(conn, data_dir, rid, "Alex_Acme.pdf")
+    store.transition(conn, jid, Status.RESUME_APPROVED)
+    r = artifacts.stage_for_upload(conn, data_dir, jid)
+    assert r.ok and r.path.name == "Alex_Acme.pdf"

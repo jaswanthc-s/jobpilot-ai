@@ -79,7 +79,7 @@ class UploadCheck:
     problems: list[str]
 
 
-def upload_check(conn, data_dir: Path, job_id: str) -> UploadCheck:
+def upload_check(conn, data_dir: Path, job_id: str, *, allow_approved: bool = False) -> UploadCheck:
     """The only way the apply step may obtain a resume path.
 
     Verifies: job exists and is in an applying state, exactly one approved
@@ -90,7 +90,10 @@ def upload_check(conn, data_dir: Path, job_id: str) -> UploadCheck:
     job = store.get_job(conn, job_id)
     if job is None:
         return UploadCheck(False, None, None, [f"unknown job {job_id}"])
-    if Status(job["status"]) not in (Status.READY_TO_APPLY, Status.APPLYING):
+    ok_states = {Status.READY_TO_APPLY, Status.APPLYING}
+    if allow_approved:
+        ok_states.add(Status.RESUME_APPROVED)
+    if Status(job["status"]) not in ok_states:
         problems.append(f"job status is {job['status']}")
     if store.has_submission(conn, job_id) and Status(job["status"]) != Status.APPLYING:
         problems.append("job already has a submission")
@@ -129,3 +132,41 @@ def keep_submitted_copy(data_dir: Path, job_id: str, uploaded_path: Path) -> Pat
         raise FileExistsError(f"{dst} already exists; submitted resumes are never overwritten")
     shutil.copyfile(uploaded_path, dst)
     return dst
+
+
+UPLOAD_FOLDER = "upload"
+
+
+def stage_for_upload(conn, data_dir: Path, job_id: str) -> UploadCheck:
+    """Copy the verified approved resume into data/upload/, which only ever holds ONE file.
+
+    The folder is emptied first, so the file you pick there is always this job's
+    approved copy, never "the newest download". The copy is re-hashed after writing.
+    """
+    chk = upload_check(conn, data_dir, job_id, allow_approved=True)
+    if not chk.ok:
+        return chk
+    folder = Path(data_dir) / UPLOAD_FOLDER
+    folder.mkdir(parents=True, exist_ok=True)
+    for old in folder.iterdir():
+        if old.is_file():
+            old.unlink()
+    dst = folder / chk.path.name
+    shutil.copyfile(chk.path, dst)
+    (folder / "FOR_JOB.txt").write_text(
+        f"{dst.name} is the approved resume for {job_id} (sha256 {chk.sha256}).\n"
+        "This folder is emptied every time another job is staged.\n", "utf-8")
+    if sha256_file(dst) != chk.sha256:
+        dst.unlink()
+        return UploadCheck(False, None, None, ["staged copy does not match the approved checksum"])
+    return UploadCheck(True, dst, chk.sha256, [])
+
+
+def reveal(path: Path) -> bool:
+    """Open the file manager with the file selected (Windows); returns False elsewhere."""
+    import os
+    import subprocess
+    if os.name != "nt":
+        return False
+    subprocess.Popen(["explorer", "/select,", str(Path(path).resolve())])
+    return True

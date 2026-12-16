@@ -33,6 +33,11 @@ Stop with `jobpilot apply stop <JOB_ID> --kind verification --reason "..."` and 
   profile has no value. Never invent a URL, date, GPA or address.
 - Resume upload: only the file at `upload.path`. Never pick a file by name or recency. Do not upload a cover
   letter unless the form requires one; then stop and ask.
+  - Claude in Chrome cannot attach files from disk. Do not try to inject the PDF through JavaScript; it takes
+    many minutes. Instead run `jobpilot resume ready <JOB_ID>` (on the owner's laptop) as soon as filling starts:
+    it empties `data\upload\`, copies the verified approved PDF there, and opens File Explorer on it. Ask the
+    owner to click the form's resume Upload button and pick that one file, then verify the attached file name
+    on the page matches `upload.path`'s name before going on.
 - Every other question: run `jobpilot answer get "<exact question>" --job-id <JOB_ID>`.
   - Exit code 0: use the answer.
   - No exact match: run `jobpilot answer list` once per form. Use a saved answer only when its question means

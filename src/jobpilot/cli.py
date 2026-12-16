@@ -92,9 +92,11 @@ def main(argv: list[str] | None = None) -> int:
     an.add_argument("job_id")
     an.add_argument("file", nargs="?")
     an.add_argument("--model")
-    rs = sub.add_parser("resume", help="resume pipeline: facts, base, check, build, evaluate")
-    rs.add_argument("action", choices=["facts", "base", "check", "build", "evaluate"])
-    rs.add_argument("args", nargs="*", help="check FILE | build JOB FILE | evaluate JOB VERSION FILE")
+    rs = sub.add_parser("resume", help="resume pipeline: facts, base, check, build, evaluate, ready")
+    rs.add_argument("action", choices=["facts", "base", "check", "build", "evaluate", "ready"])
+    rs.add_argument("args", nargs="*",
+                    help="check FILE | build JOB FILE | evaluate JOB VERSION FILE | ready JOB")
+    rs.add_argument("--no-open", action="store_true", help="ready: do not open File Explorer")
     rs.add_argument("--out", help="where to write the preview PDF (check/base)")
     rs.add_argument("--model")
     rs.add_argument("--allow-stop", action="store_true", help="build even though the analysis said stop")
@@ -263,6 +265,16 @@ def _resume_cmds(a, conn, settings) -> int:
     if a.cmd == "jd":
         _out(rp.job_context(conn, a.job_id))
         return 0
+    if a.cmd == "resume" and a.action == "ready":
+        from . import artifacts
+        if len(a.args) != 1:
+            _out({"error": "usage: jobpilot resume ready JOB_ID"})
+            return 2
+        r = artifacts.stage_for_upload(conn, settings.data_dir, a.args[0])
+        opened = bool(r.ok and not a.no_open and artifacts.reveal(r.path))
+        _out({"ok": r.ok, "file": str(r.path) if r.path else None, "sha256": r.sha256,
+              "problems": r.problems, "explorer_opened": opened})
+        return 0 if r.ok else 1
     if a.cmd == "analysis":
         if a.action == "show":
             an = rp.latest_analysis(conn, a.job_id)

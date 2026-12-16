@@ -78,7 +78,7 @@ JOB = """{% extends "base" %}{% block body %}<h1>{{ j.title }} · {{ j.company }
 <input type="text" name="evidence" placeholder="Reason / evidence" size="40"> <button class="sec">Update</button></form>{% endif %}
 <h2>Eligibility evidence</h2>{% if ev %}<table><tr><th>Topic</th><th>Finding</th><th>Quote</th></tr>{% for e in ev %}<tr><td>{{ e.topic }}</td><td>{{ e.finding }}</td><td class="mut">{{ e.quote }}</td></tr>{% endfor %}</table>{% else %}<p class="mut">None found in the posting.</p>{% endif %}
 <h2>Analysis</h2>{% if analysis %}<pre>{{ analysis }}</pre>{% else %}<p class="mut">Not analyzed yet.</p>{% endif %}
-<h2>Resumes</h2>{% if resumes %}<table><tr><th>Version</th><th>Status</th><th>SHA-256</th><th>Created</th></tr>{% for r in resumes %}<tr><td><a href="/job/{{ j.id }}/resume/{{ r.version }}">v{{ r.version }} (PDF)</a></td><td>{{ r.status }}</td><td class="mut">{{ r.sha256[:16] }}…</td><td class="mut">{{ r.created_at }}</td></tr>{% endfor %}</table>{% else %}<p class="mut">None yet.</p>{% endif %}
+<h2>Resumes</h2>{% if resumes %}<table><tr><th>Version</th><th>Status</th><th>SHA-256</th><th>Created</th></tr>{% for r in resumes %}<tr><td><a href="/job/{{ j.id }}/resume/{{ r.version }}">v{{ r.version }} (PDF)</a></td><td>{{ r.status }}{% if r.status == 'approved' %} <form method="post" action="/job/{{ j.id }}/ready" style="display:inline"><button title="Copy to data\\upload and open File Explorer">Ready to upload</button></form>{% endif %}</td><td class="mut">{{ r.sha256[:16] }}…</td><td class="mut">{{ r.created_at }}</td></tr>{% endfor %}</table>{% else %}<p class="mut">None yet.</p>{% endif %}
 <h2>Applications</h2>{% if apps %}<table><tr><th>Attempt</th><th>Status</th><th>Submitted</th><th>Confirmation</th></tr>{% for a in apps %}<tr><td>{{ a.attempt }}</td><td>{{ a.status }}</td><td>{{ a.submitted_at or '' }}</td><td class="mut">{{ a.confirmation_json or '' }}</td></tr>{% endfor %}</table>{% else %}<p class="mut">None yet.</p>{% endif %}
 <h2>Original description</h2><pre>{{ j.description }}</pre>
 <h2>History</h2><table><tr><th>When (UTC)</th><th>Change</th><th>By</th><th>Detail</th></tr>{% for e in events %}<tr><td class="mut">{{ e.at }}</td><td>{{ (e.from_status or '') ~ ' → ' ~ e.to_status if e.to_status else e.kind }}</td><td class="mut">{{ e.actor }}</td><td>{{ e.detail or '' }}</td></tr>{% endfor %}</table>
@@ -244,6 +244,18 @@ def create_app(settings: Settings | None = None, sources_path=None) -> Starlette
             msg = f"Not changed: {e}"
         return RedirectResponse(f"/job/{jid}?msg={quote(msg)}", status_code=303)
 
+    async def ready_upload(request: Request):
+        from .artifacts import reveal, stage_for_upload
+        conn = db()
+        jid = request.path_params["job_id"]
+        r = stage_for_upload(conn, settings.data_dir, jid)
+        if r.ok:
+            opened = reveal(r.path)
+            msg = f"Ready: {r.path}" + (" (opened in File Explorer)" if opened else "")
+        else:
+            msg = "Not staged: " + "; ".join(r.problems)
+        return RedirectResponse(f"/job/{jid}?msg={quote(msg)}", status_code=303)
+
     async def input_center(request: Request):
         conn = db()
         blockers = conn.execute("SELECT * FROM blockers WHERE status='open' ORDER BY created_at").fetchall()
@@ -306,7 +318,8 @@ def create_app(settings: Settings | None = None, sources_path=None) -> Starlette
 
     return Starlette(routes=[
         Route("/", overview), Route("/jobs", jobs), Route("/job/{job_id}", job), Route("/job/{job_id}/resume/{version:int}", resume_pdf),
-        Route("/job/{job_id}/status", job_status, methods=["POST"]), Route("/input", input_center),
+        Route("/job/{job_id}/status", job_status, methods=["POST"]),
+        Route("/job/{job_id}/ready", ready_upload, methods=["POST"]), Route("/input", input_center),
         Route("/blocker/{bid:int}", resolve, methods=["POST"]), Route("/add", add_form),
         Route("/add", add_submit, methods=["POST"]), Route("/settings", settings_page),
         Route("/flags", save_flags, methods=["POST"]), Route("/run", run_now, methods=["POST"]),
