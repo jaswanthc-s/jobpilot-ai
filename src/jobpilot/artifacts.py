@@ -26,6 +26,11 @@ def find_job_dir(data_dir: Path, job_id: str) -> Path:
     return matches[0]
 
 
+def _manifest(folder: Path) -> dict:
+    path = folder / "manifest.json"
+    return json.loads(path.read_text("utf-8")) if path.exists() else {}
+
+
 def write_manifest(folder: Path, data: dict) -> None:
     path = folder / "manifest.json"
     current = json.loads(path.read_text("utf-8")) if path.exists() else {}
@@ -48,15 +53,21 @@ def save_resume_version(conn, data_dir: Path, job_id: str, pdf_bytes: bytes) -> 
     return store.register_resume(conn, job_id, rel, sha256_file(path))
 
 
-def approve_and_pin(conn, data_dir: Path, resume_id: int) -> Path:
-    """Approve a version and copy it byte-for-byte to approved_resume.pdf."""
+def approve_and_pin(conn, data_dir: Path, resume_id: int, upload_name: str = "approved_resume.pdf") -> Path:
+    """Approve a version and copy it byte-for-byte to the upload file name (e.g. Jaswanth_Acme.pdf)."""
+    if Path(upload_name).name != upload_name or not upload_name.endswith(".pdf") or upload_name.startswith("resume_v"):
+        raise ValueError(f"bad upload file name {upload_name!r}")
     store.approve_resume(conn, resume_id)
     row = conn.execute("SELECT * FROM resume_versions WHERE id = ?", (resume_id,)).fetchone()
     src = Path(data_dir) / row["pdf_path"]
-    dst = src.parent / "approved_resume.pdf"
+    old = _manifest(src.parent).get("upload_file")
+    if old and old != upload_name and (src.parent / old).exists():
+        (src.parent / old).unlink()  # an earlier approval's copy; the versions themselves are kept
+    dst = src.parent / upload_name
     shutil.copyfile(src, dst)
     write_manifest(src.parent, {"job_id": row["job_id"], "approved_resume_id": resume_id,
-                                "approved_version": row["version"], "approved_sha256": row["sha256"]})
+                                "approved_version": row["version"], "approved_sha256": row["sha256"],
+                                "upload_file": upload_name})
     return dst
 
 
@@ -101,12 +112,15 @@ def upload_check(conn, data_dir: Path, job_id: str) -> UploadCheck:
     digest = sha256_file(path)
     if digest != resume["sha256"]:
         problems.append("checksum mismatch: file changed since approval")
-    pinned = path.parent / "approved_resume.pdf"
+    upload_name = _manifest(path.parent).get("upload_file", "approved_resume.pdf")
+    pinned = path.parent / upload_name
     if pinned.exists() and sha256_file(pinned) != resume["sha256"]:
-        problems.append("approved_resume.pdf does not match the approved version")
+        problems.append(f"checksum mismatch: {upload_name} differs from the approved version")
     if not path.read_bytes()[:5] == b"%PDF-":
         problems.append("file is not a PDF")
-    return UploadCheck(not problems, path if not problems else None, digest, problems)
+    # Upload the pinned copy (it carries the recruiter-facing file name) once proven identical.
+    final = pinned if pinned.exists() else path
+    return UploadCheck(not problems, final if not problems else None, digest, problems)
 
 
 def keep_submitted_copy(data_dir: Path, job_id: str, uploaded_path: Path) -> Path:

@@ -59,6 +59,19 @@ def main(argv: list[str] | None = None) -> int:
     db_.add_argument("--no-browser", action="store_true")
     em = sub.add_parser("email", help="job inbox (read-only IMAP)")
     em.add_argument("action", choices=["setup", "test"])
+    jd = sub.add_parser("jd", help="job details and description (wrapped as untrusted data)")
+    jd.add_argument("job_id")
+    an = sub.add_parser("analysis", help="store or show a job-analyst result")
+    an.add_argument("action", choices=["save", "show"])
+    an.add_argument("job_id")
+    an.add_argument("file", nargs="?")
+    an.add_argument("--model")
+    rs = sub.add_parser("resume", help="resume pipeline: facts, base, check, build, evaluate")
+    rs.add_argument("action", choices=["facts", "base", "check", "build", "evaluate"])
+    rs.add_argument("args", nargs="*", help="check FILE | build JOB FILE | evaluate JOB VERSION FILE")
+    rs.add_argument("--out", help="where to write the preview PDF (check/base)")
+    rs.add_argument("--model")
+    rs.add_argument("--allow-stop", action="store_true", help="build even though the analysis said stop")
     a = p.parse_args(argv)
 
     if a.cmd == "linkedin-searches":
@@ -124,7 +137,7 @@ def main(argv: list[str] | None = None) -> int:
         sources = build_sources(ROOT / "config" / "sources.toml")
         if a.only:
             wanted = set(a.only.split(","))
-            sources = [x for x in sources if x.name in wanted]
+            sources = [x for x in sources if x.name in wanted or x.name.split(":", 1)[-1] in wanted]
         r = discovery.run(conn, settings, sources)
         _out({"ok": r.ok, "skipped": r.skipped_reason, "new_jobs": len(r.new_jobs),
               "qualified_new": r.qualified, "sources": r.sources})
@@ -149,6 +162,8 @@ def main(argv: list[str] | None = None) -> int:
         job_id, is_new, qualified = discovery.ingest(conn, job, settings, discovery.load_skills(settings))
         row = store.get_job(conn, job_id)
         _out({"job_id": job_id, "new": is_new, "status": row["status"], "rank": row["rank_explanation"]})
+    elif a.cmd in ("jd", "analysis", "resume"):
+        return _resume_cmds(a, conn, settings)
     elif a.cmd == "backup":
         dest = a.to or settings.backup.drive_folder
         if not dest:
@@ -158,6 +173,60 @@ def main(argv: list[str] | None = None) -> int:
         _out(r)
         return 0 if r["ok"] else 1
     return 0
+
+
+def _resume_cmds(a, conn, settings) -> int:
+    from . import resume_pipeline as rp
+    from .resume_check import ERA, experience_months
+    from .resume_spec import JobAnalysis, ResumeSpec
+
+    if a.cmd == "jd":
+        _out(rp.job_context(conn, a.job_id))
+        return 0
+    if a.cmd == "analysis":
+        if a.action == "show":
+            an = rp.latest_analysis(conn, a.job_id)
+            _out(an.model_dump() if an else {"error": "no analysis"})
+            return 0 if an else 1
+        analysis = JobAnalysis.model_validate_json(Path(a.file).read_text("utf-8"))
+        _out({"job_id": a.job_id, "status": rp.save_analysis(conn, a.job_id, analysis, a.model), "fit": analysis.fit})
+        return 0
+    args = a.args
+    if a.action == "facts":
+        prof = rp.load_profile(settings)
+        _out({"facts": prof.fact_index(),
+              "roles": [{"ref": f"emp{i}", "employer": e.employer, "title": e.title, "start": e.start, "end": e.end}
+                        for i, e in enumerate(prof.employment)],
+              "project_locked": [p.name for p in prof.projects], "base_summary": prof.summary,
+              "skills": prof.skills, "skill_groups": [g.model_dump() for g in prof.skill_groups],
+              "claimable_skills": [c.model_dump() for c in prof.claimable_skills],
+              "experience_months": experience_months(prof), "era_dates": ERA})
+        return 0
+    if a.action == "base":
+        res = rp.check_base(rp.load_profile(settings))
+        out = Path(a.out or settings.data_dir / "profile" / "base_resume_rendered.pdf")
+        if res.pdf:
+            out.write_bytes(res.pdf)
+        _out({**res.summary(), "preview": str(out) if res.pdf else None})
+        return 0 if res.ok else 2
+    if a.action == "check":
+        spec = ResumeSpec.model_validate_json(Path(args[0]).read_text("utf-8"))
+        res = rp.check(rp.load_profile(settings), spec)
+        out = Path(a.out or Path(args[0]).with_suffix(".preview.pdf"))
+        if res.pdf:
+            out.write_bytes(res.pdf)
+        _out({**res.summary(), "preview": str(out) if res.pdf else None})
+        return 0 if res.ok else 2
+    if a.action == "build":
+        spec = ResumeSpec.model_validate_json(Path(args[1]).read_text("utf-8"))
+        res = rp.build(conn, settings, args[0], spec, allow_stop=a.allow_stop)
+        _out(res.summary())
+        return 0 if res.ok else 2
+    if a.action == "evaluate":
+        ev = rp.ResumeEvaluation.model_validate_json(Path(args[2]).read_text("utf-8"))
+        _out(rp.evaluate(conn, settings, args[0], int(args[1]), ev, a.model))
+        return 0
+    return 1
 
 
 if __name__ == "__main__":

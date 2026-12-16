@@ -83,6 +83,7 @@ class Education(_Strict):
     start: date | None = None
     end: date | None = None
     gpa: str | None = None
+    coursework: list[str] = Field(default_factory=list)
 
 
 class Employment(_Strict):
@@ -108,10 +109,26 @@ class Project(_Strict):
     technologies: list[str] = Field(default_factory=list)
 
 
+class SkillGroup(_Strict):
+    name: str = Field(min_length=1)
+    items: list[str] = Field(min_length=1)
+
+
+class ClaimableSkill(_Strict):
+    """A skill you confirmed you can discuss in an interview, though it is not in a fact.
+    Only these (plus profile skills) may be added to a tailored resume."""
+    name: str = Field(min_length=1)
+    confirmed_at: datetime
+    note: str | None = None
+    not_before: date | None = None  # earliest date you used it; blocks it at older employers
+
+
 class MasterProfile(_Strict):
     legal_name: str | None = None
     preferred_name: str | None = None
     email: str | None = Field(default=None, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+    resume_email: str | None = Field(default=None, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$",
+                                     description="Shown on resumes; falls back to email")
     phone: str | None = None
     address: str | None = None
     linkedin_url: HttpUrl | None = None
@@ -120,7 +137,10 @@ class MasterProfile(_Strict):
     education: list[Education] = Field(default_factory=list)
     employment: list[Employment] = Field(default_factory=list)
     projects: list[Project] = Field(default_factory=list)
+    summary: str | None = None  # base resume summary (verified wording)
     skills: list[str] = Field(default_factory=list)
+    skill_groups: list[SkillGroup] = Field(default_factory=list)  # base resume layout
+    claimable_skills: list[ClaimableSkill] = Field(default_factory=list)
     certifications: list[str] = Field(default_factory=list)
     work_authorization: WorkAuthorization = Field(default_factory=WorkAuthorization)
     salary_expectation: str | None = None

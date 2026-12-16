@@ -1,6 +1,6 @@
 # Project status
 
-**Current phase:** 2 (discovery + dashboard) nearly done. Updated 2026-12-16.
+**Current phase:** 3 (resume pipeline) done; tested on one real job. Updated 2026-12-16.
 
 ## Completed
 - Phase 0 review and Phase 1 foundation (see ADR 0001).
@@ -19,9 +19,15 @@
   history), Input Center for blockers and profile gaps, Add LinkedIn job form, pause / dry run / submission switches.
 - Installed on your laptop (Windows 11 ARM64, native Python 3.13): all tests pass; live run found 124 jobs
   (Amazon 112, OpenAI 10, Anthropic 2). JPMorgan Chase's robots.txt blocks its job API, so it moved to alerts/manual.
+- Resume pipeline (ADR 0003): ReportLab template matching the base resume (Carlito = Calibri metrics, Letter,
+  one full page); `tailor-resume` Skill from your prompt; `job-analyst` and `resume-reviewer` subagents;
+  deterministic truth checks (fact citations, numbers, tools per role, era dates, claimable skills, years claim,
+  AI-sounding phrases) and layout checks (one page, fill, orphans, one-line skill rows, PDF text round trip);
+  approve / revise (max 2) / hold; approved copy pinned as `Jaswanth_<Company>.pdf` and returned by upload-check.
+- First real run: Databricks Forward Deployed Engineer (Dallas listed). v1 revised for one stretched verb, v2 approved (87).
 
 ## Test results
-121 passed (pytest) on 2026-12-16 in the cloud; 114/114 on your laptop before the dashboard was added.
+139 passed (pytest) on 2026-12-16 in the cloud; 114/114 on your laptop before the dashboard was added.
 Live run against all 50 startup boards: 50/50 sources OK.
 
 ## Verification levels
@@ -36,16 +42,17 @@ Live run against all 50 startup boards: 50/50 sources OK.
 | Apple, Salesforce/Walmart sitemaps, Y Combinator | Not implemented yet |
 | Email reader | Verified with a fake mail server; needs your app password for a live test |
 | Dashboard | Verified by tests (cloud) |
-| Resume pipeline, applying, scheduling | Not implemented |
+| Resume pipeline | Verified by tests + one real job (cloud) |
+| Applying, scheduling | Not implemented |
 
 ## Blockers needing your input
-- Experience supporting "5+ years" (role, employer, dates, facts).
-- Work authorization details for the profile.
-- Job-search email address and app password (setup steps in the sources doc).
+- Claimable skills (tools you can discuss in an interview that are not in a fact), e.g. Java, BigQuery.
+- Whether to add "35% to 78% weekly adoption" as a JP Morgan Chase fact.
+- Education dates; LinkedIn / GitHub / portfolio links.
 
 ## Next step
-Remaining source adapters (Salesforce, Walmart, YC, Apple), first run on your laptop, then the dashboard
-and the resume pipeline (ReportLab template matching your base resume).
+Phase 4: assisted applying with Claude in Chrome (review before submit), then the 2-hour Windows schedule,
+remaining source adapters (Salesforce, Walmart, YC, Apple) and alert-email intake.
 
 ## Known limitations
 - Unattended runs only while the laptop is awake.
