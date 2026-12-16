@@ -35,6 +35,9 @@ Stop with `jobpilot apply stop <JOB_ID> --kind verification --reason "..."` and 
   letter unless the form requires one; then stop and ask.
 - Every other question: run `jobpilot answer get "<exact question>" --job-id <JOB_ID>`.
   - Exit code 0: use the answer.
+  - No exact match: run `jobpilot answer list` once per form. Use a saved answer only when its question means
+    exactly the same thing and the saved answer is one of the form's options (e.g. "Race/Ethnicity" and
+    "What is your race?"); otherwise treat it as unanswered.
   - Otherwise (no answer, or needs confirmation): ask the owner in chat, quoting the question and its options.
     After the owner answers, save it with `jobpilot answer save "<question>" "<answer>" --scope global|employer|job
     [--company "<company>" | --job-id <JOB_ID>] --category <general|compensation|relocation|immigration|legal|consent|demographic>`
@@ -43,8 +46,8 @@ Stop with `jobpilot apply stop <JOB_ID> --kind verification --reason "..."` and 
     `jobpilot apply stop <JOB_ID> --kind input --reason "waiting for answers"`.
 - Work authorization: from `applicant.work_authorization` only (status, sponsorship). If the form's wording does not
   map clearly to those facts, ask.
-- Demographic and voluntary self-identification questions: choose "Decline to self-identify" or the equivalent
-  unless the owner saved an explicit answer. Never infer.
+- Demographic and voluntary self-identification questions: use the owner's saved answer; where none exists
+  (for example disability or gender), ask the owner, or choose "I don't wish to answer" if the owner said so. Never infer.
 - Legal attestations, consents, signatures and terms: never accept them for the owner. Ask.
 
 ## 4. Review before Submit

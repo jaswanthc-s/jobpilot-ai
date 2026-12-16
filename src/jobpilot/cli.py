@@ -74,8 +74,8 @@ def main(argv: list[str] | None = None) -> int:
     ap_.add_argument("--text", help="question: the exact question text")
     ap_.add_argument("--choices", help="question: options separated by |")
     an_ = sub.add_parser("answer", help="saved application answers (never guessed)")
-    an_.add_argument("action", choices=["get", "save"])
-    an_.add_argument("question")
+    an_.add_argument("action", choices=["get", "save", "list", "import"])
+    an_.add_argument("question", nargs="?", help="get/save: question text; import: JSON file")
     an_.add_argument("answer", nargs="?")
     an_.add_argument("--job-id", dest="job_id")
     an_.add_argument("--company")
@@ -217,6 +217,12 @@ def main(argv: list[str] | None = None) -> int:
             return 2
     elif a.cmd == "answer":
         from . import answers
+        if a.action == "list":
+            _out(answers.list_answers(conn))
+            return 0
+        if a.action == "import":
+            _out({"imported": answers.import_answers(conn, json.loads(Path(a.question).read_text("utf-8")))})
+            return 0
         if a.action == "get":
             job = store.get_job(conn, a.job_id)
             r = answers.lookup(conn, question=a.question, job_id=a.job_id, company=job["company"] if job else "",

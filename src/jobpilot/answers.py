@@ -17,6 +17,22 @@ RECONFIRM_CATEGORIES = {"compensation", "relocation", "immigration", "employment
 # Never inferred; only an explicit answer you saved for that scope is used.
 DEMOGRAPHIC_CATEGORIES = {"demographic"}
 RECONFIRM_AFTER = timedelta(days=90)
+OWNER_STANDING = "owner standing answer"  # context_note prefix: owner said to use it for all applications
+
+
+def list_answers(conn) -> list[dict]:
+    return [dict(r) for r in conn.execute(
+        "SELECT scope, scope_key, question_key, answer, category, approved_at, context_note FROM approved_answers "
+        "ORDER BY scope, question_key")]
+
+
+def import_answers(conn, items: list[dict]) -> int:
+    """Bulk-save answers the owner gave (each: question, answer, category, optional scope/scope_key/context_note)."""
+    for it in items:
+        save_answer(conn, question=it["question"], answer=it["answer"], scope=it.get("scope", "global"),
+                    scope_key=it.get("scope_key", ""), category=it.get("category", "general"),
+                    context_note=it.get("context_note"))
+    return len(items)
 
 
 def question_key(text: str) -> str:
@@ -65,8 +81,10 @@ def lookup(conn, *, question: str, job_id: str, company: str, context_note: str 
         if row is None:
             continue
         cat = row["category"]
-        if cat in DEMOGRAPHIC_CATEGORIES and scope == "global" and row["answer"] != "Decline to answer":
-            # A global demographic answer is only reused if it is the decline option.
+        if (cat in DEMOGRAPHIC_CATEGORIES and scope == "global" and row["answer"] != "Decline to answer"
+                and not (row["context_note"] or "").startswith(OWNER_STANDING)):
+            # A global demographic answer is reused only if it is the decline option or the owner
+            # explicitly said to use it for every application.
             return AnswerLookup(row["answer"], scope, cat, True, "demographic answer needs confirmation")
         if cat in RECONFIRM_CATEGORIES:
             if scope != "job" and context_note and context_note != row["context_note"]:

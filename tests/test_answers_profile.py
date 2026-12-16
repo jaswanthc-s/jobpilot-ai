@@ -63,3 +63,11 @@ def test_fact_index_ids():
     p = MasterProfile(employment=[Employment(employer="X", title="Y", start=date(2024, 1, 1),
                                              facts=["Built a RAG service", "Cut latency 30%"])])
     assert p.fact_index() == {"emp0.f0": "Built a RAG service", "emp0.f1": "Cut latency 30%"}
+
+
+def test_owner_standing_demographic_answer_is_reused(conn):
+    answers.import_answers(conn, [{"question": "Are you Hispanic or Latino?", "answer": "No", "category": "demographic",
+                                   "context_note": answers.OWNER_STANDING + " (2026-12-16)"}])
+    r = answers.lookup(conn, question="Are you Hispanic or Latino?", job_id="J", company="Acme")
+    assert r.answer == "No" and not r.needs_confirmation
+    assert len(answers.list_answers(conn)) == 1
