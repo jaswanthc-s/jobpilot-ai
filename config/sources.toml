@@ -8,7 +8,7 @@ kind = "amazon"
 token = "amazon"
 company = "Amazon"
 tier = "corporate"
-keywords = ["machine learning engineer", "ai engineer", "generative ai", "applied scientist"]
+keywords = ["machine learning engineer", "ai engineer", "generative ai engineer", "llm engineer"]
 notes = "Low-rate check approved by you 2026-12-16; undocumented endpoint"
 
 [[source]]
@@ -19,7 +19,8 @@ tier = "corporate"
 host = "jpmc.fa.oraclecloud.com"
 site = "CX_1001"
 keywords = ["machine learning", "ai engineer", "generative ai"]
-notes = "Your current employer: jobs are flagged for review, never auto-applied"
+enabled = false
+notes = "robots.txt disallows the job API (checked from your laptop 2026-12-16); alerts + manual. Current employer: review only"
 
 [[source]]
 kind = "oracle_hcm"

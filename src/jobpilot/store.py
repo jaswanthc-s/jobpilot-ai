@@ -304,3 +304,13 @@ def finish_source_run(conn, run_id: int, outcome: str, found: int = 0, new_jobs:
     with transaction(conn):
         conn.execute("UPDATE source_runs SET finished_at=?, outcome=?, found=?, new_jobs=?, error=? WHERE id=?",
                      (iso(), outcome, found, new_jobs, error, run_id))
+
+
+def set_flag(conn, key: str, value: bool) -> None:
+    """Runtime switches set from the dashboard (paused, dry_run, submission_enabled)."""
+    if key not in ("paused", "dry_run", "submission_enabled"):
+        raise ValueError(key)
+    with transaction(conn):
+        conn.execute("INSERT INTO settings_kv(key, value, updated_at) VALUES (?,?,?) "
+                     "ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at",
+                     (key, "1" if value else "0", iso()))

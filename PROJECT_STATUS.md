@@ -1,6 +1,6 @@
 # Project status
 
-**Current phase:** 2 (discovery) in progress. Updated 2026-12-16.
+**Current phase:** 2 (discovery + dashboard) nearly done. Updated 2026-12-16.
 
 ## Completed
 - Phase 0 review and Phase 1 foundation (see ADR 0001).
@@ -14,10 +14,15 @@
 - Read-only Gmail IMAP reader with classification (confirmation, verification, interview, rejection, alert).
 - CLI: discover, sources, queue, add-linkedin, linkedin-searches, email setup/test.
 - Draft master profile from your base resume (private, not in code).
+- Local dashboard (`jobpilot dashboard`, localhost only): overview tiles, source health, Run now, ranked job queue
+  with search by job ID / requisition / company / role, job detail (description, evidence, resumes, applications,
+  history), Input Center for blockers and profile gaps, Add LinkedIn job form, pause / dry run / submission switches.
+- Installed on your laptop (Windows 11 ARM64, native Python 3.13): all tests pass; live run found 124 jobs
+  (Amazon 112, OpenAI 10, Anthropic 2). JPMorgan Chase's robots.txt blocks its job API, so it moved to alerts/manual.
 
 ## Test results
-114 passed (pytest) on 2026-12-16 in the cloud. Live run against all 50 startup boards: 50/50 sources OK.
-Not yet run on your Windows ARM64 laptop.
+121 passed (pytest) on 2026-12-16 in the cloud; 114/114 on your laptop before the dashboard was added.
+Live run against all 50 startup boards: 50/50 sources OK.
 
 ## Verification levels
 | Feature | Status |
@@ -25,10 +30,13 @@ Not yet run on your Windows ARM64 laptop.
 | Storage, states, guards, answers, routing, backup | Verified by tests |
 | Startup board discovery (50 sources) | Verified live (cloud) |
 | Filters, dedup, ranking, LinkedIn intake | Verified by tests + live sample |
-| Amazon, JPMorgan Chase, Oracle adapters | Implemented, not yet verified live (hosts not reachable from the cloud) |
+| Amazon adapter | Verified live on your laptop |
+| JPMorgan Chase | Blocked by its robots.txt; alerts and manual intake |
+| Oracle adapter | Implemented, disabled until its site number is confirmed |
 | Apple, Salesforce/Walmart sitemaps, Y Combinator | Not implemented yet |
 | Email reader | Verified with a fake mail server; needs your app password for a live test |
-| Resume pipeline, applying, dashboard, scheduling | Not implemented |
+| Dashboard | Verified by tests (cloud) |
+| Resume pipeline, applying, scheduling | Not implemented |
 
 ## Blockers needing your input
 - Experience supporting "5+ years" (role, employer, dates, facts).
