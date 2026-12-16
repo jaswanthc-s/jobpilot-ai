@@ -91,3 +91,11 @@ def test_location_tiers(loc, arr, tier):
 
 def test_outside_us_rejected():
     assert not ev("Build models", loc="Bangalore, India").qualified
+
+
+def test_years_in_quantitative_role_wording_counts_as_required():
+    from jobpilot.filters import experience_years
+    jd = ("You might thrive in this role if you have:\n\n"
+          " - 7+ years in data science or a related quantitative role, with experience using analysis.\n")
+    req, pref, ev = experience_years(jd)
+    assert req == 7 and pref is None

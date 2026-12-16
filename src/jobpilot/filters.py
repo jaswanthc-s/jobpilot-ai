@@ -171,7 +171,8 @@ def _quote(text: str, m) -> str:
 _YEARS = re.compile(r"(\d{1,2})(?:\.\d)?\s*(?:\+|plus)?\s*(?:-|–|to)?\s*(\d{1,2})?\s*\+?\s*(?:years?|yrs?)\b", re.I)
 _PREFERRED = re.compile(r"\b(prefer\w*|nice[- ]to[- ]have|bonus|ideal\w*|plus\b|desired|a plus|advantage)", re.I)
 _PREF_HEADER = re.compile(r"(preferred|nice to have|bonus|good to have|plus)[^\n]{0,30}(qualifications|skills|experience|points)?\s*:?\s*$", re.I)
-_REQ_HEADER = re.compile(r"(required|minimum|basic|must[- ]have|what you('ll)? (need|bring)|requirements|qualifications)[^\n]{0,30}:?\s*$", re.I)
+_REQ_HEADER = re.compile(r"(required|minimum|basic|must[- ]have|what you('ll)? (need|bring)|requirements|qualifications|"
+                         r"(you|you'll) (might|will)? ?thrive|what we look for|who you are|about you)[^\n]{0,40}:?\s*$", re.I)
 _NOT_EXPERIENCE = re.compile(r"\b(company|founded|history|old|age|warranty|in business|anniversary|decades?)\b", re.I)
 
 
@@ -198,7 +199,8 @@ def experience_years(description: str) -> tuple[float | None, float | None, list
                 if low == 0 or low > 20:
                     continue
                 ctx = sentence[max(0, m.start() - 40): m.end() + 60]
-                if _NOT_EXPERIENCE.search(ctx) or not re.search(r"experience|exp\b|working|building|developing|industry|professional|engineering|software|ml|ai\b", ctx, re.I):
+                if _NOT_EXPERIENCE.search(ctx) or not re.search(r"experience|exp\b|working|building|developing|industry|professional|engineering|software|ml|ai\b|"
+                                                                                r"data|scien|quantitative|analytic|research|statistic|role\b", ctx, re.I):
                     continue
                 is_pref = section == "preferred" or bool(_PREFERRED.search(sentence))
                 (preferred if is_pref else required).append(low)
