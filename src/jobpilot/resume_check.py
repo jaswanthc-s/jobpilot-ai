@@ -141,6 +141,7 @@ def check_content(profile: MasterProfile, spec: ResumeSpec, today: date | None =
         for t in atomize(c.name):
             claimable[t] = c
     profile_skills = {t for s in profile.skills for t in atomize(s)}
+    profile_skills |= {t for pr in profile.projects for s in pr.technologies for t in atomize(s)}
 
     # ---- structure: every role, in profile order, never invented
     want = [f"emp{i}" for i in range(len(profile.employment))]
