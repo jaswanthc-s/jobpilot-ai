@@ -73,6 +73,13 @@ def main(argv: list[str] | None = None) -> int:
     ap_.add_argument("--reason", help="stop: why")
     ap_.add_argument("--text", help="question: the exact question text")
     ap_.add_argument("--choices", help="question: options separated by |")
+    fl = sub.add_parser("fill", help="open the application in a visible browser, fill it and attach the resume "
+                                     "(you review and click Submit)")
+    fl.add_argument("job_id")
+    fl.add_argument("--browser", default=None, help="msedge (default on Windows) | chrome | chromium")
+    fl.add_argument("--url", help="application page if different from the job's apply URL")
+    fl.add_argument("--answers", help="owner-approved answers JSON (default data/work/JOB/form_answers.json)")
+    fl.add_argument("--wait", type=int, default=60, help="minutes to watch for the confirmation page")
     an_ = sub.add_parser("answer", help="saved application answers (never guessed)")
     an_.add_argument("action", choices=["get", "save", "list", "import"])
     an_.add_argument("question", nargs="?", help="get/save: question text; import: JSON file")
@@ -201,6 +208,8 @@ def main(argv: list[str] | None = None) -> int:
         if a.unconfirmed:
             store.add_note(conn, a.job_id, f"owner: {a.evidence}", actor="owner")
         _out({"ok": True, **res, "resume_sha256": st["sha256"]})
+    elif a.cmd == "fill":
+        return _fill(a, conn, settings)
     elif a.cmd == "apply":
         from . import apply as ap
         try:
@@ -323,3 +332,63 @@ def _resume_cmds(a, conn, settings) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+def _fill(a, conn, settings) -> int:
+    """Visible-browser filler. Never clicks Submit; records the application only from a confirmation page."""
+    import os
+    from . import apply as ap, formfill
+    from .states import Status
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        _out({"error": "Playwright is not installed. Run: pip install -e .[fill]"})
+        return 2
+    job = store.get_job(conn, a.job_id)
+    if job is None:
+        _out({"error": f"unknown job {a.job_id}"})
+        return 1
+    if Status(job["status"]) != Status.APPLYING:
+        try:
+            ap.start(conn, settings, a.job_id)
+        except ap.ApplyError as e:
+            _out({"error": str(e)})
+            return 1
+    pack = ap.pack(conn, settings, a.job_id)
+    if not pack["upload"]["ok"]:
+        _out({"error": "upload check failed", "problems": pack["upload"]["problems"]})
+        return 1
+    url = formfill.application_url(a.url or pack["job"]["apply_url"] or "")
+    if not url.startswith("https://"):
+        _out({"error": f"no https application URL for {a.job_id}"})
+        return 1
+    ans_path = Path(a.answers) if a.answers else settings.data_dir / "work" / a.job_id / "form_answers.json"
+    form_answers = formfill.load_form_answers(ans_path)
+    channel = a.browser or ("msedge" if os.name == "nt" else None)
+    with sync_playwright() as pw:
+        # A fresh browser context every time: no cookies or sessions are kept on disk.
+        browser = pw.chromium.launch(headless=False, channel=None if channel in (None, "chromium") else channel)
+        page = browser.new_context(viewport=None).new_page()
+        page.goto(url, wait_until="domcontentloaded")
+        page.wait_for_timeout(2500)
+        res = formfill.fill_page(page, pack, conn, form_answers)
+        report = {"job_id": a.job_id, "url": res.url, "filled": res.filled,
+                  "needs_you": res.unresolved, "left_empty_optional": res.skipped, "problems": res.problems,
+                  "captcha_visible": res.captcha, "gates": pack["gates"],
+                  "next": "Review the browser window, complete anything under needs_you, then click "
+                          f"{(res.submit_button or ['Submit'])[0]!r} yourself. Leave this window open: the "
+                          "application is recorded when the confirmation page appears."}
+        _out(report)
+        hit = formfill.wait_for_confirmation(page, timeout_s=a.wait * 60)
+        if hit:
+            r = ap.submitted(conn, settings, a.job_id, f"Confirmation page {page.url}: {hit}")
+            _out({"recorded": r})
+        else:
+            _out({"recorded": None, "note": "No confirmation page seen. If you submitted, run "
+                  f"`jobpilot apply submitted {a.job_id} --evidence \"...\"`; if not, "
+                  f"`jobpilot apply stop {a.job_id} --kind approval --reason \"...\"`."})
+        try:
+            browser.close()
+        except Exception:
+            pass
+    return 0

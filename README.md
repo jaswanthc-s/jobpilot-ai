@@ -27,8 +27,23 @@ signed in; a missed run happens once when the laptop wakes). Results: `data\logs
 Remove it with `scripts\uninstall_schedule.ps1`. No Claude usage.
 
 ## Applying
-In Claude Code: "apply to JOB-…". The `apply-job` Skill fills the form in Chrome with Claude in Chrome, stops for
-sign-in, CAPTCHA and unknown answers, and shows you everything before Submit.
+**Laptop filler (Ashby, Greenhouse, Lever):** one-time `pip install -e .[fill]` (uses the Microsoft Edge that
+ships with Windows; nothing else to download). Then:
+
+    jobpilot fill JOB-20261216-0143
+
+An Edge window opens with the form filled from your profile, your saved answers and the answers you approved in
+`data\work\JOB-…\form_answers.json`, with the approved resume attached (checksum verified). The terminal lists
+what it filled and what still needs you (consents, demographic questions, CAPTCHA). Review the window and click
+Submit yourself; when the confirmation page appears the application is recorded as APPLIED. It never clicks
+Submit, never signs in and keeps no cookies (a fresh browser every run).
+
+**Hand upload:** `jobpilot resume ready JOB-…` (or "Ready to upload" on the job page) empties `data\upload\`,
+copies only this job's approved PDF there and opens File Explorer on it.
+
+**Claude in Chrome:** in Claude Code, "apply to JOB-…". The `apply-job` Skill fills the form in Chrome, stops for
+sign-in, CAPTCHA and unknown answers, and shows you everything before Submit. Chrome extensions cannot attach
+files, so you attach the resume from `data\upload\`.
 
 ## Commands
 

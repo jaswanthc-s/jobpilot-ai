@@ -10,6 +10,20 @@ applications; never test, never submit twice.
 
 Every `jobpilot` command prints JSON. Use `jobpilot route form_interpretation` for model/effort.
 
+## 0. Preferred path: the laptop filler (`jobpilot fill`)
+For Ashby, Greenhouse and Lever forms (and most simple forms), prefer the laptop filler. It runs on the owner's
+laptop, opens the form in a visible Microsoft Edge window, fills the profile fields and approved answers,
+attaches the verified resume itself, and never clicks Submit. When the confirmation page appears it records the
+application. You do not need Claude in Chrome for these.
+1. Run `jobpilot apply pack <JOB_ID>` and read the gates to the owner.
+2. Look at the form's questions (open `job.apply_url` read-only, or ask the owner to paste them). For every question
+   with no saved answer, draft an answer only from the master profile facts and show the drafts to the owner.
+3. After the owner approves (in their words), write `data/work/<JOB_ID>/form_answers.json` as
+   `{"<exact question text>": "<approved answer>"}`. Save reusable ones with `jobpilot answer save`.
+4. Tell the owner to run `jobpilot fill <JOB_ID>` on the laptop, review the window, finish anything listed under
+   `needs_you` (consents, demographic questions, CAPTCHA), and click Submit themselves.
+Use the Claude in Chrome steps below only when the filler cannot handle the portal (sign-in portals such as Workday).
+
 ## 1. Start
 1. `jobpilot apply start <JOB_ID>`: verifies the approved resume and opens the application record.
    If it fails, report the error and stop.

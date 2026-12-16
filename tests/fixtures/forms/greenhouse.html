@@ -1,0 +1,15 @@
+<!doctype html><html><body><form id="application-form">
+<div class="field"><label for="first_name">First Name<span class="asterisk">*</span></label><input id="first_name" type="text" aria-required="true"></div>
+<div class="field"><label for="last_name">Last Name<span>*</span></label><input id="last_name" type="text" aria-required="true"></div>
+<div class="field"><label for="email">Email<span>*</span></label><input id="email" type="text" aria-required="true"></div>
+<div class="field"><label for="phone">Phone</label><input id="phone" type="tel"></div>
+<div class="field"><div class="label">Resume/CV<span>*</span></div><input id="resume" type="file" accept=".pdf,.doc,.docx" class="visually-hidden"></div>
+<div class="field"><div class="label">Cover Letter</div><input id="cover_letter" type="file"></div>
+<div class="field"><label for="q_li">LinkedIn Profile</label><input id="q_li" type="text"></div>
+<div class="field"><label for="q_spon">Will you now or in the future require sponsorship?*</label>
+ <select id="q_spon" required><option value="">Select...</option><option value="1">Yes</option><option value="0">No</option></select></div>
+<div class="field"><label for="q_gender">Gender</label>
+ <select id="q_gender"><option value="">Select...</option><option value="1">Male</option><option value="2">Female</option><option value="3">Decline to self-identify</option></select></div>
+<div class="field"><label><input type="checkbox" id="consent" required> I agree to the privacy notice*</label></div>
+<button type="submit">Submit application</button>
+</form></body></html>

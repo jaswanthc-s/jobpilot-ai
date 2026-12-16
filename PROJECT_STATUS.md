@@ -28,6 +28,10 @@
   lookup, Input Center questions; inbox matcher (confirmation emails mark unconfirmed submissions APPLIED;
   interviews and rejections become Input Center items); `scheduled-run` + Task Scheduler script for every 2 hours;
   `record-applied` for applications you submit by hand; resume PDFs open from the dashboard.
+- Laptop filler `jobpilot fill` (Playwright + Edge): fills Ashby/Greenhouse/Lever-style forms from the profile,
+  approved saved answers and owner-approved `form_answers.json`; attaches the verified resume; never clicks Submit;
+  records APPLIED from the confirmation page. Field scanner checked read-only against the live Cohere Ashby form.
+- `resume ready` / dashboard "Ready to upload": `data\upload\` holds only the staged job's verified PDF.
 - First real run: Databricks Forward Deployed Engineer (Dallas listed). v1 revised for one stretched verb, v2 approved (87).
 
 ## Test results
@@ -47,7 +51,8 @@ Live run against all 50 startup boards: 50/50 sources OK.
 | Email reader | Verified with a fake mail server; needs your app password for a live test |
 | Dashboard | Verified by tests (cloud) |
 | Resume pipeline | Verified by tests + one real job (cloud) |
-| Assisted applying | Built and tested with fakes; first live use pending |
+| Assisted applying | Databricks applied by hand; Cohere form filled via Claude in Chrome |
+| Laptop filler (`jobpilot fill`) | Tested on Ashby/Greenhouse/Lever-shaped pages; first live run on laptop pending |
 | 2-hour schedule | Script ready; install on laptop pending |
 | Inbox matching | Verified by tests; live after schedule install |
 

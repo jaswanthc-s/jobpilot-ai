@@ -1,0 +1,26 @@
+<!doctype html><html><body><form>
+<div><label for="af">Autofill from resume</label><input id="af" type="file" style="display:none"></div>
+<div class="ashby-application-form-field-entry"><label for="_systemfield_name">Name*</label><input id="_systemfield_name" name="_systemfield_name" type="text" required></div>
+<div class="ashby-application-form-field-entry"><label for="ph">Phone Number</label><input id="ph" name="ph" type="tel"></div>
+<div class="ashby-application-form-field-entry"><label for="_systemfield_email">Email*</label><input id="_systemfield_email" type="email" required></div>
+<div class="ashby-application-form-field-entry"><label for="loc">Location*</label>
+  <input id="loc" type="text" role="combobox" aria-required="true" oninput="sug(this)"><div id="sugs"></div></div>
+<div class="ashby-application-form-field-entry"><label for="li">LinkedIn</label><input id="li" type="text"></div>
+<div class="ashby-application-form-field-entry"><label for="_systemfield_resume">Resume*</label>
+  <input id="_systemfield_resume" type="file" style="display:none" required><button type="button">Upload File</button></div>
+<fieldset><legend>Are you authorized to work in the country you currently reside in?*</legend>
+  <input type="radio" id="a1" name="auth" style="opacity:0;position:absolute"><label for="a1">Yes</label>
+  <input type="radio" id="a2" name="auth" style="opacity:0;position:absolute"><label for="a2">No</label></fieldset>
+<fieldset><legend>Do you, now or in the future, require sponsorship to work in the US?*</legend>
+  <input type="radio" id="s1" name="sp"><label for="s1">Yes</label>
+  <input type="radio" id="s2" name="sp"><label for="s2">No</label></fieldset>
+<div class="ashby-application-form-field-entry"><label for="q1">Tell us about a project you shipped.*</label><textarea id="q1" required></textarea></div>
+<div class="ashby-application-form-field-entry"><label for="q2">What is your favorite color?*</label><textarea id="q2" required></textarea></div>
+<textarea name="g-recaptcha-response" style="display:none"></textarea>
+<button type="submit" onclick="event.preventDefault();document.body.innerHTML='<h1>Thank you for applying!</h1>'">Submit Application</button>
+</form>
+<script>
+function sug(el){const d=document.getElementById('sugs');d.innerHTML='';
+ ['Irving, Texas, United States','Irvington, New Jersey, United States'].filter(s=>s.toLowerCase().startsWith(el.value.toLowerCase().slice(0,4)))
+ .forEach(s=>{const o=document.createElement('div');o.setAttribute('role','option');o.textContent=s;o.onclick=()=>{el.value=s;d.innerHTML=''};d.appendChild(o)});}
+</script></body></html>
