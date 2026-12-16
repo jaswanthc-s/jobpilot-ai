@@ -56,6 +56,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("linkedin-searches", help="print your two LinkedIn search links to open in the browser")
     db_ = sub.add_parser("dashboard", help="open the local dashboard at http://127.0.0.1:8765")
     db_.add_argument("--port", type=int, default=8765)
+    db_.add_argument("--no-browser", action="store_true")
     em = sub.add_parser("email", help="job inbox (read-only IMAP)")
     em.add_argument("action", choices=["setup", "test"])
     a = p.parse_args(argv)
@@ -66,8 +67,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if a.cmd == "dashboard":
         from .dashboard import serve
-        print(f"JobPilot dashboard: http://127.0.0.1:{a.port}  (Ctrl+C to stop)")
-        serve(a.port)
+        print(f"Starting JobPilot dashboard on http://127.0.0.1:{a.port} ...", flush=True)
+        serve(a.port, open_browser=not a.no_browser)
         return 0
     if a.cmd == "email":
         from . import email_inbox

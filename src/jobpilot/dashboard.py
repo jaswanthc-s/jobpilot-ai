@@ -290,6 +290,30 @@ def create_app(settings: Settings | None = None, sources_path=None) -> Starlette
     ])
 
 
-def serve(port: int = 8765) -> None:
+def serve(port: int = 8765, open_browser: bool = True) -> None:
+    import socket
+    import time
+    import webbrowser
+
     import uvicorn
-    uvicorn.run(create_app(), host="127.0.0.1", port=port, log_level="warning")  # localhost only
+
+    url = f"http://127.0.0.1:{port}"
+    with socket.socket() as s:
+        if s.connect_ex(("127.0.0.1", port)) == 0:
+            print(f"Port {port} is already in use. Is the dashboard already running? Try {url}", flush=True)
+            return
+    app = create_app()
+
+    def opener():
+        for _ in range(60):  # wait up to 30 s for the server to accept connections
+            with socket.socket() as s:
+                if s.connect_ex(("127.0.0.1", port)) == 0:
+                    print(f"Dashboard ready: {url}  (keep this window open; Ctrl+C to stop)", flush=True)
+                    if open_browser:
+                        webbrowser.open(url)
+                    return
+            time.sleep(0.5)
+        print("Dashboard did not start within 30 seconds; see the messages above.", flush=True)
+
+    threading.Thread(target=opener, daemon=True).start()
+    uvicorn.run(app, host="127.0.0.1", port=port, log_level="warning")  # localhost only
