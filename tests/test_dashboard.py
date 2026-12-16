@@ -71,3 +71,19 @@ def test_resolve_blocker(tmp_path):
     bid = store.open_blocker(conn, None, "profile", "Need EAD end date")
     c.post(f"/blocker/{bid}", data={"resolution": "2027-01-31"})
     assert conn.execute("SELECT status FROM blockers WHERE id=?", (bid,)).fetchone()[0] == "resolved"
+
+
+def test_resume_download_checks_folder_and_checksum(tmp_path):
+    from jobpilot import artifacts
+    from conftest import MINI_PDF
+    c, conn, s = client(tmp_path)
+    jid = store.insert_job(conn, make_job())
+    rid = artifacts.save_resume_version(conn, s.data_dir, jid, MINI_PDF)
+    artifacts.approve_and_pin(conn, s.data_dir, rid, "Alex_Acme.pdf")
+    r = c.get(f"/job/{jid}/resume/1")
+    assert r.status_code == 200 and r.content == MINI_PDF and "Alex_Acme.pdf" in r.headers["content-disposition"]
+    assert f"/job/{jid}/resume/1" in c.get(f"/job/{jid}").text
+    path = next((s.data_dir / "applications").glob(f"{jid}_*")) / "resume_v1.pdf"
+    path.write_bytes(MINI_PDF + b"x")
+    assert c.get(f"/job/{jid}/resume/1").status_code == 409
+    assert c.get(f"/job/{jid}/resume/9").status_code == 404

@@ -11,7 +11,7 @@ from urllib.parse import quote
 from jinja2 import DictLoader, Environment, select_autoescape
 from starlette.applications import Starlette
 from starlette.requests import Request
-from starlette.responses import HTMLResponse, RedirectResponse
+from starlette.responses import FileResponse, HTMLResponse, RedirectResponse
 from starlette.routing import Route
 
 from . import store
@@ -78,7 +78,7 @@ JOB = """{% extends "base" %}{% block body %}<h1>{{ j.title }} · {{ j.company }
 <input type="text" name="evidence" placeholder="Reason / evidence" size="40"> <button class="sec">Update</button></form>{% endif %}
 <h2>Eligibility evidence</h2>{% if ev %}<table><tr><th>Topic</th><th>Finding</th><th>Quote</th></tr>{% for e in ev %}<tr><td>{{ e.topic }}</td><td>{{ e.finding }}</td><td class="mut">{{ e.quote }}</td></tr>{% endfor %}</table>{% else %}<p class="mut">None found in the posting.</p>{% endif %}
 <h2>Analysis</h2>{% if analysis %}<pre>{{ analysis }}</pre>{% else %}<p class="mut">Not analyzed yet.</p>{% endif %}
-<h2>Resumes</h2>{% if resumes %}<table><tr><th>Version</th><th>Status</th><th>SHA-256</th><th>Created</th></tr>{% for r in resumes %}<tr><td>v{{ r.version }}</td><td>{{ r.status }}</td><td class="mut">{{ r.sha256[:16] }}…</td><td class="mut">{{ r.created_at }}</td></tr>{% endfor %}</table>{% else %}<p class="mut">None yet.</p>{% endif %}
+<h2>Resumes</h2>{% if resumes %}<table><tr><th>Version</th><th>Status</th><th>SHA-256</th><th>Created</th></tr>{% for r in resumes %}<tr><td><a href="/job/{{ j.id }}/resume/{{ r.version }}">v{{ r.version }} (PDF)</a></td><td>{{ r.status }}</td><td class="mut">{{ r.sha256[:16] }}…</td><td class="mut">{{ r.created_at }}</td></tr>{% endfor %}</table>{% else %}<p class="mut">None yet.</p>{% endif %}
 <h2>Applications</h2>{% if apps %}<table><tr><th>Attempt</th><th>Status</th><th>Submitted</th><th>Confirmation</th></tr>{% for a in apps %}<tr><td>{{ a.attempt }}</td><td>{{ a.status }}</td><td>{{ a.submitted_at or '' }}</td><td class="mut">{{ a.confirmation_json or '' }}</td></tr>{% endfor %}</table>{% else %}<p class="mut">None yet.</p>{% endif %}
 <h2>Original description</h2><pre>{{ j.description }}</pre>
 <h2>History</h2><table><tr><th>When (UTC)</th><th>Change</th><th>By</th><th>Detail</th></tr>{% for e in events %}<tr><td class="mut">{{ e.at }}</td><td>{{ (e.from_status or '') ~ ' → ' ~ e.to_status if e.to_status else e.kind }}</td><td class="mut">{{ e.actor }}</td><td>{{ e.detail or '' }}</td></tr>{% endfor %}</table>
@@ -210,6 +210,29 @@ def create_app(settings: Settings | None = None, sources_path=None) -> Starlette
                                      if t in (Status.QUALIFIED, Status.SKIPPED, Status.FILTERED_OUT, Status.INTERVIEW,
                                               Status.OFFER, Status.REJECTED, Status.ELIGIBILITY_REVIEW)))
 
+    async def resume_pdf(request: Request):
+        """Open a stored resume version. Served only if it sits in this job's folder and still
+        matches its recorded checksum; the approved one is served under its upload file name."""
+        from pathlib import Path
+        from .artifacts import _manifest
+        from .util import sha256_file
+        conn = db()
+        jid, ver = request.path_params["job_id"], request.path_params["version"]
+        row = conn.execute("SELECT * FROM resume_versions WHERE job_id=? AND version=?", (jid, ver)).fetchone()
+        if row is None:
+            return HTMLResponse("Not found", status_code=404)
+        data_dir = Path(settings.data_dir).resolve()
+        path = (data_dir / row["pdf_path"]).resolve()
+        if path.parent.parent != data_dir / "applications" or not path.parent.name.startswith(f"{jid}_"):
+            return HTMLResponse("Resume file is outside this job's folder", status_code=409)
+        if not path.exists() or sha256_file(path) != row["sha256"]:
+            return HTMLResponse("Resume file is missing or changed since it was generated", status_code=409)
+        name = path.name
+        if row["status"] == "approved":
+            name = _manifest(path.parent).get("upload_file", name)
+        return FileResponse(path, media_type="application/pdf", filename=name,
+                            content_disposition_type="inline")
+
     async def job_status(request: Request):
         conn = db()
         jid = request.path_params["job_id"]
@@ -282,7 +305,7 @@ def create_app(settings: Settings | None = None, sources_path=None) -> Starlette
         return RedirectResponse("/?msg=Discovery started", status_code=303)
 
     return Starlette(routes=[
-        Route("/", overview), Route("/jobs", jobs), Route("/job/{job_id}", job),
+        Route("/", overview), Route("/jobs", jobs), Route("/job/{job_id}", job), Route("/job/{job_id}/resume/{version:int}", resume_pdf),
         Route("/job/{job_id}/status", job_status, methods=["POST"]), Route("/input", input_center),
         Route("/blocker/{bid:int}", resolve, methods=["POST"]), Route("/add", add_form),
         Route("/add", add_submit, methods=["POST"]), Route("/settings", settings_page),
