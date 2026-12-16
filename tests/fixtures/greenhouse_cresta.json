@@ -1,0 +1,192 @@
+{
+ "jobs": [
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/cresta/jobs/5366971008",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "internal_job_id": 4520929008,
+   "location": {
+    "name": "Australia (Remote)"
+   },
+   "metadata": [
+    {
+     "id": 4454832008,
+     "name": "Employment Type",
+     "value": "Full-time",
+     "value_type": "single_select"
+    },
+    {
+     "id": 4474448008,
+     "name": "External Department Name",
+     "value": "Professional Services",
+     "value_type": "long_text"
+    },
+    {
+     "id": 4489283008,
+     "name": "External Job Title",
+     "value": "AI Deployment Manager",
+     "value_type": "short_text"
+    }
+   ],
+   "id": 5366971008,
+   "updated_at": "2026-10-19T14:22:44-04:00",
+   "requisition_id": "CS1101",
+   "title": "AI Deployment Manager ",
+   "company_name": "Cresta",
+   "first_published": "2026-07-22T09:57:20-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Cresta unlocks the true potential of the customer experience, turning every conversation into a competitive advantage. Cresta\u2019s unified AI platform combines conversational AI agents, real-time human agent augmentation, and comprehensive conversation intelligence to drive revenue and efficiency gains across every channel. The world\u2019s leading companies, including United Airlines, Cox Communications, and Marriott, use Cresta to power world-class customer experiences every day.&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;Born from the Stanford AI Lab, Cresta has raised more than $270 million from the world\u2019s leading investors, including a16z, Greylock, and Sequoia. Cresta\u2019s leadership includes some of the leading minds in AI today. Our CEO, &lt;a href=&quot;https://www.linkedin.com/in/pingwu/&quot;&gt;Ping Wu&lt;/a&gt;, founded and led Google&#39;s Contact Center AI and Vertex AI platforms before joining Cresta to build the future of AI-driven customer experiences.&lt;/p&gt;\n&lt;p&gt;Over the next few years, AI is going to redefine how people all over the world interact with businesses every day. Come build that future at Cresta.&lt;/p&gt;&lt;/div&gt;&lt;p&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;&lt;strong&gt;About the Role:&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;At Cresta, shipping AI is only half the story. &lt;strong&gt;Deploying it successfully is where the real impact happens.&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;As an &lt;strong&gt;AI Deployment Manager &lt;/strong&gt;in APAC, you\u2019ll own the moment where cutting-edge AI becomes real-world results. You\u2019ll lead customer deployments end-to-end, turning ambitious AI initiatives into live, adopted solutions that drive measurable business outcomes as we expand in the APAC region.&amp;nbsp;&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;This role is perfect for someone who loves leading complex projects, working directly with customers, and seeing technology make a tangible difference. You\u2019ll be hands-on, customer-facing, and deeply embedded in how Cresta delivers value at scale.&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;&lt;strong&gt;What Success Looks Like:&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li style=&quot;font-size: 10pt;&quot;&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Customers launch AI solutions that actually get used\u2014and drive real business outcomes&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-size: 10pt;&quot;&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Deployments run smoothly, on time, and against clearly defined success metrics&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-size: 10pt;&quot;&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Customers leave deployment confident, excited, and ready to scale&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-size: 10pt;&quot;&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Internal teams rely on you to bring clarity, structure, and momentum to complex initiatives&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-size: 10pt;&quot;&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;You consistently turn complexity into forward progress&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;&lt;strong&gt;Qualifications We Value:&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li style=&quot;font-size: 10pt;&quot;&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Experience leading &lt;strong&gt;technical or AI-driven SaaS implementations&lt;/strong&gt;&lt;strong&gt;&lt;br&gt;&lt;/strong&gt;&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-size: 10pt;&quot;&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Strong &lt;strong&gt;project management&lt;/strong&gt; skills paired with a consultative, customer-first mindset&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-size: 10pt;&quot;&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Comfort working with &lt;strong&gt;technical concepts, data, and analytics&lt;/strong&gt;&lt;strong&gt;&lt;br&gt;&lt;/strong&gt;&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-size: 10pt;&quot;&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Ability to translate complex technology into clear, actionable plans&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-size: 10pt;&quot;&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Bias toward execution, outcomes, and ownership&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-size: 10pt;&quot;&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Thrives in fast-paced, high-growth environments&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;&lt;strong&gt;Why You\u2019ll Love This Role:&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li style=&quot;font-size: 10pt;&quot;&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;You\u2019ll own some of the &lt;strong&gt;most visible and impactful work&lt;/strong&gt; at Cresta&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-size: 10pt;&quot;&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;You\u2019ll work hands-on with &lt;strong&gt;cutting-edge AI&lt;/strong&gt; used by leading enterprises&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-size: 10pt;&quot;&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;You\u2019ll partner deeply with customers and see the impact of your work firsthand&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-size: 10pt;&quot;&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;You\u2019ll collaborate with &lt;strong&gt;world-class teams&lt;/strong&gt; across product, engineering, and GTM&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-size: 10pt;&quot;&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;You\u2019ll help define what &lt;strong&gt;\u201cgreat AI deployment\u201d&lt;/strong&gt; looks like at scale&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;&lt;strong&gt;Perks &amp;amp; Benefits:&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;We offer a comprehensive and people-first benefits package to support you at work and in life:&lt;/span&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li style=&quot;font-size: 10pt;&quot;&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Comprehensive medical, dental, and vision coverage with plans to fit you and your family&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-size: 10pt;&quot;&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Paid parental leave for all new parents welcoming a new child&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-size: 10pt;&quot;&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Remote work setup budget to help you create a productive home office&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-size: 10pt;&quot;&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Monthly wellness and communication stipend to keep you connected and balanced&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-size: 10pt;&quot;&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;20 days of vacation time to promote a healthy work-life blend&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;&lt;strong&gt;Compensation at Cresta:&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Cresta\u2019s approach to compensation is simple: recognize impact, reward excellence, and invest in our people. We offer competitive, location-based pay that reflects the market and what each individual brings to the table.&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Final offers are shaped by factors like experience, skills, education, and geography. In addition to base pay, total compensation includes equity and a comprehensive benefits package for you and your family.&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;&lt;strong&gt;This role includes Base + Bonus + Equity&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;div class=&quot;content-conclusion&quot;&gt;&lt;p&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;&lt;strong&gt;&lt;em&gt;Our use of AI in recruiting:&lt;/em&gt;&lt;/strong&gt;&lt;em&gt; We may use AI tools in our recruiting process, which require human review and oversight. If you have questions about our use of AI or wish to opt out, please contact &lt;/em&gt;&lt;em&gt;&lt;span&gt;&lt;a href=&quot;mailto:recruiting@cresta.ai&quot; target=&quot;_blank&quot;&gt;recruiting@cresta.ai&lt;/a&gt;&lt;/span&gt;&lt;/em&gt;&lt;em&gt; (if you are opting out, please use the subject \u2018Opt-Out\u2019 in your email).&lt;br&gt;&lt;/em&gt;&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;&lt;strong&gt;&lt;em&gt;Recording &amp;amp; AI transcription:&lt;/em&gt;&lt;/strong&gt;&lt;em&gt; We do not authorize candidates to record or use AI transcription of any interview by phone, notetaker app, AI glasses, or other device. Candidates may request an exception or accommodation for review during the interview process as needed.&lt;br&gt;&lt;/em&gt;&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;&lt;strong&gt;&lt;em&gt;Recruiting impersonation scams:&lt;/em&gt;&lt;/strong&gt;&lt;em&gt; We have noticed a rise in recruiting impersonations across the industry, where scammers attempt to access candidates&#39; personal and financial information through fake interviews and offers. All Cresta recruiting email communications will always come from the &lt;/em&gt;&lt;em&gt;@cresta&lt;/em&gt;&lt;em&gt;.ai domain. Any outreach claiming to be from Cresta via other sources should be ignored.&lt;/em&gt;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;",
+   "departments": [
+    {
+     "id": 4016181008,
+     "name": "Customer Success",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 4015126008,
+     "name": "APAC (Remote)",
+     "location": null,
+     "child_ids": [
+      4072569008
+     ],
+     "parent_id": null
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": false,
+   "ai_opt_out_request_url": "http://app8.greenhouse.io/ai_opt_out_request/job_post/5366971008/ai_opt_out"
+  },
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/cresta/jobs/5047247008",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "internal_job_id": null,
+   "location": {
+    "name": "Toronto, Ontario"
+   },
+   "metadata": [
+    {
+     "id": 4454832008,
+     "name": "Employment Type",
+     "value": null,
+     "value_type": "single_select"
+    },
+    {
+     "id": 4474448008,
+     "name": "External Department Name",
+     "value": null,
+     "value_type": "long_text"
+    },
+    {
+     "id": 4489283008,
+     "name": "External Job Title",
+     "value": null,
+     "value_type": "short_text"
+    }
+   ],
+   "id": 5047247008,
+   "updated_at": "2026-10-19T14:22:44-04:00",
+   "requisition_id": null,
+   "title": "AI Quality Assurance Intern",
+   "company_name": "Cresta",
+   "first_published": "2025-12-24T11:12:13-05:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Cresta unlocks the true potential of the customer experience, turning every conversation into a competitive advantage. Cresta\u2019s unified AI platform combines conversational AI agents, real-time human agent augmentation, and comprehensive conversation intelligence to drive revenue and efficiency gains across every channel. The world\u2019s leading companies, including United Airlines, Cox Communications, and Marriott, use Cresta to power world-class customer experiences every day.&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;Born from the Stanford AI Lab, Cresta has raised more than $270 million from the world\u2019s leading investors, including a16z, Greylock, and Sequoia. Cresta\u2019s leadership includes some of the leading minds in AI today. Our CEO, &lt;a href=&quot;https://www.linkedin.com/in/pingwu/&quot;&gt;Ping Wu&lt;/a&gt;, founded and led Google&#39;s Contact Center AI and Vertex AI platforms before joining Cresta to build the future of AI-driven customer experiences.&lt;/p&gt;\n&lt;p&gt;Over the next few years, AI is going to redefine how people all over the world interact with businesses every day. Come build that future at Cresta.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;p-rich_text_section&quot;&gt;Cresta is on a mission to turn every customer conversation into a competitive advantage by unlocking the true potential of the contact center. Our platform combines the best of AI and human intelligence to help contact centers discover customer insights and behavioral best practices, automate conversations and inefficient processes, and empower every team member to work smarter and faster. Born from the prestigious Stanford AI lab, Cresta&#39;s co-founder and chairman is&lt;a class=&quot;c-link c-link--focus-visible&quot; href=&quot;https://www.linkedin.com/in/sebastian-thrun-59a0b273/&quot; target=&quot;_blank&quot; data-stringify-link=&quot;https://www.linkedin.com/in/sebastian-thrun-59a0b273/&quot; data-sk=&quot;tooltip_parent&quot; data-remove-tab-index=&quot;true&quot;&gt;&amp;nbsp;Sebastian Thrun&lt;/a&gt;, the genius behind Google X, Waymo, Udacity, and more. Our leadership also includes CEO,&lt;a class=&quot;c-link c-link--focus-visible&quot; href=&quot;https://www.linkedin.com/in/pingwu/&quot; target=&quot;_blank&quot; data-stringify-link=&quot;https://www.linkedin.com/in/pingwu/&quot; data-sk=&quot;tooltip_parent&quot; data-remove-tab-index=&quot;true&quot;&gt;&amp;nbsp;Ping Wu&lt;/a&gt;, the co-founder of Google Contact Center AI and Vertex AI platform,&lt;a class=&quot;c-link c-link--focus-visible&quot; href=&quot;https://www.linkedin.com/in/tianlinshi/&quot; target=&quot;_blank&quot; data-stringify-link=&quot;https://www.linkedin.com/in/tianlinshi/&quot; data-sk=&quot;tooltip_parent&quot; data-remove-tab-index=&quot;true&quot;&gt;&amp;nbsp;and co-founder, Tim Shi&lt;/a&gt;, an early member of Open AI.&lt;br&gt;&lt;br&gt;Join us on this thrilling journey to revolutionize the workforce with AI. The future of work is here, and it&#39;s at Cresta.&lt;/div&gt;\n&lt;div class=&quot;p-rich_text_section&quot;&gt;&amp;nbsp;&lt;/div&gt;\n&lt;div class=&quot;p-rich_text_section&quot;&gt;&lt;strong&gt;About the role:&lt;/strong&gt;&lt;/div&gt;\n&lt;div class=&quot;p-rich_text_section&quot;&gt;&lt;br&gt;We are seeking curious, detail-oriented students to join our&amp;nbsp;&lt;strong data-stringify-type=&quot;bold&quot;&gt;AI Delivery team&lt;/strong&gt;&amp;nbsp;as&amp;nbsp;&lt;strong data-stringify-type=&quot;bold&quot;&gt;AI Quality Assurance Interns&lt;/strong&gt;.&lt;br&gt;This is a hands-on role where you will evaluate the behavior, accuracy, and reliability of Cresta\u2019s AI Agents and Agent Assist systems.&lt;br&gt;Unlike traditional QA, this work sits at the intersection of:&lt;/div&gt;\n&lt;ul class=&quot;p-rich_text_list p-rich_text_list__bullet p-rich_text_list--nested&quot; data-stringify-type=&quot;unordered-list&quot; data-list-tree=&quot;true&quot; data-indent=&quot;0&quot; data-border=&quot;0&quot;&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;&lt;strong data-stringify-type=&quot;bold&quot;&gt;AI behavior analysis&lt;/strong&gt;&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;&lt;strong data-stringify-type=&quot;bold&quot;&gt;Intent recognition evaluation&lt;/strong&gt;&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;&lt;strong data-stringify-type=&quot;bold&quot;&gt;Conversation quality assessment&lt;/strong&gt;&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;&lt;strong data-stringify-type=&quot;bold&quot;&gt;Model output auditing&lt;/strong&gt;&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;&lt;strong data-stringify-type=&quot;bold&quot;&gt;Light prompt testing and refinement&lt;/strong&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h4&gt;Responsibilities:&lt;/h4&gt;\n&lt;div class=&quot;p-rich_text_section&quot;&gt;You will help ensure our AI systems act as intended, follow correct business logic, and provide accurate and safe outputs to end users.&lt;/div&gt;\n&lt;div class=&quot;p-rich_text_section&quot;&gt;&amp;nbsp;&lt;/div&gt;\n&lt;div class=&quot;p-rich_text_section&quot;&gt;As an AI Quality Assurance Intern, you will:&lt;/div&gt;\n&lt;ul class=&quot;p-rich_text_list p-rich_text_list__bullet p-rich_text_list--nested&quot; data-stringify-type=&quot;unordered-list&quot; data-list-tree=&quot;true&quot; data-indent=&quot;0&quot; data-border=&quot;0&quot;&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Execute structured test plans for AI Agent implementations&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Validate that intents, entities, and workflows trigger correctly&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Identify behavioral inconsistencies, misclassifications, or hallucinations&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Review and validate AI-generated suggestions, summaries, and classifications&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Provide actionable feedback to improve intent models and redaction/PII handling&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Run bias, redaction, and transcription accuracy checks&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Spot patterns or emerging issues across test sets&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Contribute ideas for improving internal QA processes and tools&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Qualifications We Value:&lt;/strong&gt;&lt;/p&gt;\n&lt;div class=&quot;p-rich_text_section&quot;&gt;This is an excellent fit for students interested in:&lt;/div&gt;\n&lt;ul class=&quot;p-rich_text_list p-rich_text_list__bullet p-rich_text_list--nested&quot; data-stringify-type=&quot;unordered-list&quot; data-list-tree=&quot;true&quot; data-indent=&quot;0&quot; data-border=&quot;0&quot;&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;AI/ML, NLP, or chatbots&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Product quality and user experience&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Linguistics, conversation analysis, or human\u2013AI interaction&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Exploring a career in AI evaluation, AI ops, or product QA&lt;/li&gt;\n&lt;/ul&gt;\n&lt;div class=&quot;p-rich_text_section&quot;&gt;No advanced ML experience is required \u2014 just strong analytical thinking and curiosity about how intelligent systems behave.&lt;/div&gt;\n&lt;p&gt;&lt;strong&gt;Perks &amp;amp; Benefits:&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li class=&quot;li1&quot;&gt;$30-$50 per hour subject to taxes&lt;/li&gt;\n&lt;li class=&quot;li1&quot;&gt;Lunch can be expensed (up to $25) while working in the office.&lt;/li&gt;\n&lt;li class=&quot;li1&quot;&gt;PT0: 4 days&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p data-pm-slice=&quot;1 1 []&quot;&gt;This posting will be used to fill a newly-created role.&lt;/p&gt;\n&lt;p&gt;We have noticed a rise in recruiting impersonations across the industry, where scammers attempt to access candidates&#39; personal and financial information through fake interviews and offers. All Cresta recruiting email communications will always come from the @cresta.ai domain. Any outreach claiming to be from Cresta via other sources should be ignored.&amp;nbsp; If you are uncertain whether you have been contacted by an official Cresta employee, reach out to recruiting@cresta.com.&lt;/p&gt;&lt;div class=&quot;content-conclusion&quot;&gt;&lt;p&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;&lt;strong&gt;&lt;em&gt;Our use of AI in recruiting:&lt;/em&gt;&lt;/strong&gt;&lt;em&gt; We may use AI tools in our recruiting process, which require human review and oversight. If you have questions about our use of AI or wish to opt out, please contact &lt;/em&gt;&lt;em&gt;&lt;span&gt;&lt;a href=&quot;mailto:recruiting@cresta.ai&quot; target=&quot;_blank&quot;&gt;recruiting@cresta.ai&lt;/a&gt;&lt;/span&gt;&lt;/em&gt;&lt;em&gt; (if you are opting out, please use the subject \u2018Opt-Out\u2019 in your email).&lt;br&gt;&lt;/em&gt;&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;&lt;strong&gt;&lt;em&gt;Recording &amp;amp; AI transcription:&lt;/em&gt;&lt;/strong&gt;&lt;em&gt; We do not authorize candidates to record or use AI transcription of any interview by phone, notetaker app, AI glasses, or other device. Candidates may request an exception or accommodation for review during the interview process as needed.&lt;br&gt;&lt;/em&gt;&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;&lt;strong&gt;&lt;em&gt;Recruiting impersonation scams:&lt;/em&gt;&lt;/strong&gt;&lt;em&gt; We have noticed a rise in recruiting impersonations across the industry, where scammers attempt to access candidates&#39; personal and financial information through fake interviews and offers. All Cresta recruiting email communications will always come from the &lt;/em&gt;&lt;em&gt;@cresta&lt;/em&gt;&lt;em&gt;.ai domain. Any outreach claiming to be from Cresta via other sources should be ignored.&lt;/em&gt;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;",
+   "departments": [],
+   "offices": [],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": false,
+   "ai_opt_out_request_url": null
+  },
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/cresta/jobs/4675710008",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "internal_job_id": 4236723008,
+   "location": {
+    "name": "United States (Remote)"
+   },
+   "metadata": [
+    {
+     "id": 4454832008,
+     "name": "Employment Type",
+     "value": "Full-time",
+     "value_type": "single_select"
+    },
+    {
+     "id": 4474448008,
+     "name": "External Department Name",
+     "value": "Customer Success",
+     "value_type": "long_text"
+    },
+    {
+     "id": 4489283008,
+     "name": "External Job Title",
+     "value": "AI Success Manager",
+     "value_type": "short_text"
+    }
+   ],
+   "id": 4675710008,
+   "updated_at": "2026-10-19T14:22:44-04:00",
+   "requisition_id": "CS1056",
+   "title": "AI Success Manager ",
+   "company_name": "Cresta",
+   "first_published": "2025-05-06T20:37:08-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Cresta unlocks the true potential of the customer experience, turning every conversation into a competitive advantage. Cresta\u2019s unified AI platform combines conversational AI agents, real-time human agent augmentation, and comprehensive conversation intelligence to drive revenue and efficiency gains across every channel. The world\u2019s leading companies, including United Airlines, Cox Communications, and Marriott, use Cresta to power world-class customer experiences every day.&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;Born from the Stanford AI Lab, Cresta has raised more than $270 million from the world\u2019s leading investors, including a16z, Greylock, and Sequoia. Cresta\u2019s leadership includes some of the leading minds in AI today. Our CEO, &lt;a href=&quot;https://www.linkedin.com/in/pingwu/&quot;&gt;Ping Wu&lt;/a&gt;, founded and led Google&#39;s Contact Center AI and Vertex AI platforms before joining Cresta to build the future of AI-driven customer experiences.&lt;/p&gt;\n&lt;p&gt;Over the next few years, AI is going to redefine how people all over the world interact with businesses every day. Come build that future at Cresta.&lt;/p&gt;&lt;/div&gt;&lt;h4&gt;&lt;span style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;strong&gt;About the Role:&lt;/strong&gt;&lt;/span&gt;&lt;/h4&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;As an &lt;strong&gt;AI Success Manager,&lt;/strong&gt; you will partner with Fortune 500 customers to translate AI capabilities, drive product adoption, and measure business outcomes. This is a highly strategic, technology-centric &amp;amp; consultative role focused on evolving how organizations leverage AI to drive improved performance.&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;This role includes driving adoption, usage, and value realization. Your focus will be defining success frameworks, using Cresta\u2019s products to drive value and change, and consulting/executing on process change management.&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;You will operate as a hybrid of strategy consultant, AI product expert, and account owner \u2014 working across executives, operations leaders, technical teams, and contact center personnel to achieve these goals.&lt;/span&gt;&lt;/p&gt;\n&lt;h4&gt;&lt;span style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;Key Responsibilities:&lt;/span&gt;&lt;/h4&gt;\n&lt;ul&gt;\n&lt;li style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;strong&gt;Product Mastery &amp;amp; Hands-On Execution: &lt;/strong&gt;Deeply understand Cresta\u2019s products and how they work in real customer environments. Guide customers on how to best use features to drive results, and step in directly when needed, whether that\u2019s prompt design, workflow setup, or rule configuration. Stay current on new product capabilities and bring them into customer use cases quickly.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;strong&gt;Consultative Partnership: &lt;/strong&gt;Work closely with multiple stakeholders to understand their goals, constraints, and workflows. Show up prepared (on-site or remote) with clear recommendations and practical solutions. Balance strategy with execution, helping customers move from ideas to action to working systems.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;strong&gt;Driving Customer Value: &lt;/strong&gt;Identify opportunities to improve performance and expand use cases. Use data and real usage to refine how Cresta is deployed, making adjustments that lead to measurable impact. Focus on what actually changes outcomes, not just activity.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;strong&gt;Account Ownership: &lt;/strong&gt;Maintain overall account health across a portfolio, including renewals and risk awareness. Run periodic business reviews as needed and drive project management on progress and priorities.&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h4&gt;&lt;span style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;We\u2019re Looking For Someone Who:&lt;/span&gt;&lt;/h4&gt;\n&lt;ul&gt;\n&lt;li style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;Has 2\u20137+ years of experience in management consulting, customer-facing strategy + execution roles, or similar environments (SaaS experience is a plus, not a requirement)&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;Thinks in frameworks and systems, not just tasks\u2014able to break down ambiguous problems and drive structured solutions&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;Enjoys identifying and owning problems all the way through to solutions, and creating best practices along the way&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;Connects technical capabilities to real business outcomes, not just feature usage&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;Is comfortable operating in a technical environment (data analysis, SaaS configuration, AI tool usage) without needing to be an engineer&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;Has strong executive communication skills and can influence stakeholders across levels&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;Thrives in ambiguity and is excited about how AI will reshape customer workflows over the next 1\u20132 years&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;span style=&quot;font-size: 10pt; font-family: helvetica, arial, sans-serif;&quot;&gt;Is willing to travel (~25%) and work across time zones&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h4&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 10pt;&quot;&gt;&lt;strong&gt;Perks &amp;amp; Benefits:&lt;/strong&gt;&lt;/span&gt;&lt;/h4&gt;\n&lt;p&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 10pt;&quot;&gt;We offer a comprehensive and people-first benefits package to support you at work and in life:&lt;/span&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif; font-size: 10pt;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 10pt;&quot;&gt;Comprehensive medical, dental, and vision coverage with plans to fit you and your family&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif; font-size: 10pt;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 10pt;&quot;&gt;Flexible PTO to take the time you need, when you need it&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif; font-size: 10pt;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 10pt;&quot;&gt;Paid parental leave for all new parents welcoming a new child&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif; font-size: 10pt;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 10pt;&quot;&gt;Retirement savings plan to help you plan for the future&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif; font-size: 10pt;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 10pt;&quot;&gt;Remote work setup budget to help you create a productive home office&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif; font-size: 10pt;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 10pt;&quot;&gt;Monthly wellness and communication stipend to keep you connected and balanced&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot;font-family: helvetica, arial, sans-serif; font-size: 10pt;&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 10pt;&quot;&gt;In-office meal program and commuter benefits provided for onsite employees&lt;/span&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h4&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 10pt;&quot;&gt;&lt;strong&gt;Compensation at Cresta:&amp;nbsp;&lt;/strong&gt;&lt;/span&gt;&lt;/h4&gt;\n&lt;p&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 10pt;&quot;&gt;Cresta\u2019s approach to compensation is simple: recognize impact, reward excellence, and invest in our people. We offer competitive, location-based pay that reflects the market and what each individual brings to the table.&lt;/span&gt;&lt;/p&gt;\n&lt;h4 data-start=&quot;0&quot; data-end=&quot;43&quot;&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;&lt;strong&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;OTE Range: $130,000\u2013$215,000 + Offers Equity&lt;/span&gt;&lt;/strong&gt;&lt;/span&gt;&lt;/h4&gt;\n&lt;p data-start=&quot;45&quot; data-end=&quot;140&quot;&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 10pt;&quot;&gt;This role includes bonus eligibility, with additional earning potential based on performance.&lt;/span&gt;&lt;/p&gt;\n&lt;h4 data-start=&quot;142&quot; data-end=&quot;273&quot;&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;&lt;strong&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif;&quot;&gt;&lt;em data-start=&quot;142&quot; data-end=&quot;273&quot; data-is-last-node=&quot;&quot;&gt;We\u2019re hiring across multiple levels, and compensation will be determined based on experience, skill set, and geographic location.&lt;/em&gt;&lt;/span&gt;&lt;/strong&gt;&lt;/span&gt;&lt;/h4&gt;&lt;div class=&quot;content-conclusion&quot;&gt;&lt;p&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;&lt;strong&gt;&lt;em&gt;Our use of AI in recruiting:&lt;/em&gt;&lt;/strong&gt;&lt;em&gt; We may use AI tools in our recruiting process, which require human review and oversight. If you have questions about our use of AI or wish to opt out, please contact &lt;/em&gt;&lt;em&gt;&lt;span&gt;&lt;a href=&quot;mailto:recruiting@cresta.ai&quot; target=&quot;_blank&quot;&gt;recruiting@cresta.ai&lt;/a&gt;&lt;/span&gt;&lt;/em&gt;&lt;em&gt; (if you are opting out, please use the subject \u2018Opt-Out\u2019 in your email).&lt;br&gt;&lt;/em&gt;&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;&lt;strong&gt;&lt;em&gt;Recording &amp;amp; AI transcription:&lt;/em&gt;&lt;/strong&gt;&lt;em&gt; We do not authorize candidates to record or use AI transcription of any interview by phone, notetaker app, AI glasses, or other device. Candidates may request an exception or accommodation for review during the interview process as needed.&lt;br&gt;&lt;/em&gt;&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;&lt;strong&gt;&lt;em&gt;Recruiting impersonation scams:&lt;/em&gt;&lt;/strong&gt;&lt;em&gt; We have noticed a rise in recruiting impersonations across the industry, where scammers attempt to access candidates&#39; personal and financial information through fake interviews and offers. All Cresta recruiting email communications will always come from the &lt;/em&gt;&lt;em&gt;@cresta&lt;/em&gt;&lt;em&gt;.ai domain. Any outreach claiming to be from Cresta via other sources should be ignored.&lt;/em&gt;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;",
+   "departments": [
+    {
+     "id": 4016181008,
+     "name": "Customer Success",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 4012893008,
+     "name": "US (Remote)",
+     "location": null,
+     "child_ids": [
+      4066528008,
+      4066527008
+     ],
+     "parent_id": null
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": false,
+   "ai_opt_out_request_url": "http://app8.greenhouse.io/ai_opt_out_request/job_post/4675710008/ai_opt_out"
+  }
+ ]
+}

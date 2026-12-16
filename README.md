@@ -15,7 +15,7 @@ All dependencies are pure Python or ship native `win_arm64` wheels.
 ```powershell
 py -3.13 -m venv .venv
 .venv\Scripts\activate
-pip install -e ".[dev]"
+pip install -e ".[dev,email]"
 copy config\settings.example.toml config\settings.toml
 jobpilot init
 pytest
@@ -32,6 +32,12 @@ pytest
 | `jobpilot upload-check JOB-…` | Verifies the approved resume (job, folder, SHA-256) before upload |
 | `jobpilot route TASK [--attempt N --last-failure X]` | Model/effort to request for an AI task |
 | `jobpilot backup [--to DIR]` | Consistent DB snapshot + files to the backup folder |
+| `jobpilot discover [--only NAMES]` | Check every enabled source once (no AI) |
+| `jobpilot sources` | Source health: last run, outcomes, new jobs |
+| `jobpilot queue` | Qualified jobs in rank order with explanations |
+| `jobpilot add-linkedin URL --company … --title … --desc-file FILE` | Add a LinkedIn job from its link and pasted text |
+| `jobpilot linkedin-searches` | Print your two LinkedIn search links |
+| `jobpilot email setup` / `jobpilot email test` | Save the app password to Credential Manager / test read-only access |
 
 ## Data
 

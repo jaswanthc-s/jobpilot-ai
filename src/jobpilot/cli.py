@@ -40,7 +40,42 @@ def main(argv: list[str] | None = None) -> int:
     rt.add_argument("--high-risk", action="store_true")
     bk = sub.add_parser("backup", help="snapshot database and files to the backup folder")
     bk.add_argument("--to", help="override destination folder")
+    dc = sub.add_parser("discover", help="check every enabled source once (no AI)")
+    dc.add_argument("--only", help="comma-separated source names, e.g. greenhouse:anthropic")
+    sub.add_parser("sources", help="source health: last run, outcome, counts")
+    sub.add_parser("queue", help="qualified jobs in rank order")
+    li = sub.add_parser("add-linkedin", help="add a LinkedIn job from its link and pasted text")
+    li.add_argument("url")
+    li.add_argument("--company", required=True)
+    li.add_argument("--title", required=True)
+    li.add_argument("--location")
+    li.add_argument("--desc-file", required=True, help="text file with the pasted job description")
+    li.add_argument("--apply-url", help="official employer application URL, if shown")
+    li.add_argument("--applicants", type=int)
+    li.add_argument("--easy-apply", action="store_true")
+    sub.add_parser("linkedin-searches", help="print your two LinkedIn search links to open in the browser")
+    em = sub.add_parser("email", help="job inbox (read-only IMAP)")
+    em.add_argument("action", choices=["setup", "test"])
     a = p.parse_args(argv)
+
+    if a.cmd == "linkedin-searches":
+        from .intake import LINKEDIN_SEARCHES
+        print("\n".join(LINKEDIN_SEARCHES))
+        return 0
+    if a.cmd == "email":
+        from . import email_inbox
+        if a.action == "setup":
+            import getpass
+            address = input("Job-search Gmail address: ").strip()
+            pw = getpass.getpass("16-letter app password (input hidden): ")
+            email_inbox.save_credentials(address, pw)
+            _out({"saved_to": "OS credential store", "address": address})
+        else:
+            msgs = email_inbox.fetch_recent()
+            newest = max(msgs, key=lambda m: m.received_at or 0, default=None) if msgs else None
+            _out({"messages_last_2_days": len(msgs), "newest_subject": newest.subject if newest else None,
+                  "by_category": {c: sum(1 for m in msgs if m.category == c) for c in {m.category for m in msgs}}})
+        return 0
 
     settings = load_settings(a.config)
     if a.cmd == "route":
@@ -73,6 +108,37 @@ def main(argv: list[str] | None = None) -> int:
         r = artifacts.upload_check(conn, settings.data_dir, a.job_id)
         _out({"ok": r.ok, "path": r.path, "sha256": r.sha256, "problems": r.problems})
         return 0 if r.ok else 2
+    elif a.cmd == "discover":
+        from . import discovery
+        from .sources import build_sources
+        sources = build_sources(ROOT / "config" / "sources.toml")
+        if a.only:
+            wanted = set(a.only.split(","))
+            sources = [x for x in sources if x.name in wanted]
+        r = discovery.run(conn, settings, sources)
+        _out({"ok": r.ok, "skipped": r.skipped_reason, "new_jobs": len(r.new_jobs),
+              "qualified_new": r.qualified, "sources": r.sources})
+        return 0 if r.ok else 1
+    elif a.cmd == "sources":
+        rows = conn.execute(
+            "SELECT source, MAX(started_at) last_run, "
+            "SUM(outcome='ok') ok_runs, SUM(outcome='failed') failed_runs, SUM(outcome='restricted') restricted_runs, "
+            "SUM(new_jobs) new_jobs, (SELECT outcome FROM source_runs r2 WHERE r2.source=r.source ORDER BY id DESC LIMIT 1) last_outcome "
+            "FROM source_runs r GROUP BY source ORDER BY source").fetchall()
+        _out([dict(x) for x in rows])
+    elif a.cmd == "queue":
+        rows = conn.execute("SELECT id, company, title, location, rank_explanation FROM jobs "
+                            "WHERE status='QUALIFIED' ORDER BY rank_key LIMIT 50").fetchall()
+        _out([dict(x) for x in rows])
+    elif a.cmd == "add-linkedin":
+        from . import discovery
+        from .intake import from_linkedin
+        job = from_linkedin(a.url, company=a.company, title=a.title, location=a.location,
+                            description=Path(a.desc_file).read_text("utf-8"), official_apply_url=a.apply_url,
+                            applicant_count=a.applicants, easy_apply=a.easy_apply)
+        job_id, is_new, qualified = discovery.ingest(conn, job, settings, discovery.load_skills(settings))
+        row = store.get_job(conn, job_id)
+        _out({"job_id": job_id, "new": is_new, "status": row["status"], "rank": row["rank_explanation"]})
     elif a.cmd == "backup":
         dest = a.to or settings.backup.drive_folder
         if not dest:

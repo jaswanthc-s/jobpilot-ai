@@ -15,6 +15,7 @@ related_roles = ["LLM Engineer", "AI Software Engineer", "AI Product Engineer",
   "AI Solutions Engineer", "AI Deployment Engineer", "ML Platform Engineer",
   "Founding AI Engineer", "AI Infrastructure Engineer", "MLOps Engineer"]
 excluded_title_terms = ["manager", "director", "team lead", "tech lead", "head of", "vp "]
+max_posting_age_days = 14   # ignore jobs whose known posting date is older
 
 [locations]
 tier1 = ["Dallas", "Irving", "Plano", "Richardson", "Frisco"]

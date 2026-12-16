@@ -1,0 +1,357 @@
+# Discovery source registry. Edit freely; `enabled = false` pauses a source.
+# kinds with a fetcher: greenhouse, lever, ashby, smartrecruiters, amazon, oracle_hcm.
+# kinds without one (alert/manual): listed for source health and the dashboard.
+
+# ---- Corporate portals (tier = corporate)
+[[source]]
+kind = "amazon"
+token = "amazon"
+company = "Amazon"
+tier = "corporate"
+keywords = ["machine learning engineer", "ai engineer", "generative ai", "applied scientist"]
+notes = "Low-rate check approved by you 2026-12-16; undocumented endpoint"
+
+[[source]]
+kind = "oracle_hcm"
+token = "jpmc"
+company = "JPMorgan Chase"
+tier = "corporate"
+host = "jpmc.fa.oraclecloud.com"
+site = "CX_1001"
+keywords = ["machine learning", "ai engineer", "generative ai"]
+notes = "Your current employer: jobs are flagged for review, never auto-applied"
+
+[[source]]
+kind = "oracle_hcm"
+token = "oracle"
+company = "Oracle"
+tier = "corporate"
+host = "eeho.fa.us2.oraclecloud.com"
+site = "CX_45001"
+keywords = ["machine learning", "ai engineer", "generative ai"]
+enabled = false
+notes = "Site number to confirm on first run from your laptop"
+
+[[source]]
+kind = "smartrecruiters"
+token = "ServiceNow"
+company = "ServiceNow"
+tier = "corporate"
+enabled = false
+notes = "Company id to confirm from your laptop"
+
+[[source]]
+kind = "workday_sitemap"
+token = "salesforce"
+company = "Salesforce"
+tier = "corporate"
+sitemap = "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/siteMap.xml"
+notes = "Sitemap adapter next"
+
+[[source]]
+kind = "sitemap"
+token = "walmart"
+company = "Walmart"
+tier = "corporate"
+sitemap = "https://careers.walmart.com/sitemap.xml"
+notes = "Sitemap adapter next"
+
+[[source]]
+kind = "apple"
+token = "apple"
+company = "Apple"
+tier = "corporate"
+notes = "Approved; endpoint to confirm from your laptop"
+
+[[source]]
+kind = "alerts"
+token = "microsoft"
+company = "Microsoft"
+tier = "corporate"
+notes = "Job alerts + manual; robots.txt refused automated readers"
+
+[[source]]
+kind = "alerts"
+token = "google"
+company = "Google"
+tier = "corporate"
+notes = "Job alerts + manual; results pages disallowed by robots.txt"
+
+[[source]]
+kind = "alerts"
+token = "meta"
+company = "Meta"
+tier = "corporate"
+notes = "Job alerts + manual; robots.txt prohibits automated collection"
+
+[[source]]
+kind = "alerts"
+token = "wellfound"
+company = "Wellfound"
+tier = "startup"
+notes = "Alerts + manual import"
+
+[[source]]
+kind = "ycombinator"
+token = "ycombinator"
+company = "Y Combinator"
+tier = "startup"
+notes = "Page check adapter next"
+
+[[source]]
+kind = "manual"
+token = "linkedin"
+company = "LinkedIn"
+tier = "manual"
+notes = "Paste links; alert emails supplement"
+
+# ---- Startup registry: 50 boards verified live 2026-12-16 via official APIs
+[[source]]
+kind = "ashby"
+token = "openai"
+company = "OpenAI"
+
+[[source]]
+kind = "ashby"
+token = "cohere"
+company = "Cohere"
+
+[[source]]
+kind = "ashby"
+token = "perplexity"
+company = "Perplexity"
+
+[[source]]
+kind = "ashby"
+token = "harvey"
+company = "Harvey"
+
+[[source]]
+kind = "ashby"
+token = "sierra"
+company = "Sierra"
+
+[[source]]
+kind = "ashby"
+token = "decagon"
+company = "Decagon"
+
+[[source]]
+kind = "ashby"
+token = "langchain"
+company = "LangChain"
+
+[[source]]
+kind = "ashby"
+token = "modal"
+company = "Modal"
+
+[[source]]
+kind = "ashby"
+token = "baseten"
+company = "Baseten"
+
+[[source]]
+kind = "ashby"
+token = "cognition"
+company = "Cognition"
+
+[[source]]
+kind = "ashby"
+token = "elevenlabs"
+company = "ElevenLabs"
+
+[[source]]
+kind = "ashby"
+token = "writer"
+company = "Writer"
+
+[[source]]
+kind = "ashby"
+token = "notion"
+company = "Notion"
+
+[[source]]
+kind = "ashby"
+token = "ramp"
+company = "Ramp"
+
+[[source]]
+kind = "ashby"
+token = "hex"
+company = "Hex"
+
+[[source]]
+kind = "ashby"
+token = "mercor"
+company = "Mercor"
+
+[[source]]
+kind = "ashby"
+token = "crusoe"
+company = "Crusoe"
+
+[[source]]
+kind = "ashby"
+token = "abridge"
+company = "Abridge"
+
+[[source]]
+kind = "ashby"
+token = "elicit"
+company = "Elicit"
+
+[[source]]
+kind = "ashby"
+token = "character"
+company = "Character.AI"
+
+[[source]]
+kind = "ashby"
+token = "fireworks"
+company = "Fireworks AI"
+
+[[source]]
+kind = "ashby"
+token = "cerebras"
+company = "Cerebras"
+
+[[source]]
+kind = "ashby"
+token = "physicalintelligence"
+company = "Physical Intelligence"
+
+[[source]]
+kind = "ashby"
+token = "suno"
+company = "Suno"
+
+[[source]]
+kind = "ashby"
+token = "deepgram"
+company = "Deepgram"
+
+[[source]]
+kind = "ashby"
+token = "tavus"
+company = "Tavus"
+
+[[source]]
+kind = "ashby"
+token = "rogo"
+company = "Rogo"
+
+[[source]]
+kind = "ashby"
+token = "plaid"
+company = "Plaid"
+
+[[source]]
+kind = "ashby"
+token = "distyl"
+company = "Distyl"
+
+[[source]]
+kind = "ashby"
+token = "tennr"
+company = "Tennr"
+
+[[source]]
+kind = "ashby"
+token = "hebbia-ai"
+company = "Hebbia"
+
+[[source]]
+kind = "ashby"
+token = "thinkingmachines"
+company = "Thinking Machines"
+
+[[source]]
+kind = "greenhouse"
+token = "anthropic"
+company = "Anthropic"
+
+[[source]]
+kind = "greenhouse"
+token = "scaleai"
+company = "Scale AI"
+
+[[source]]
+kind = "greenhouse"
+token = "databricks"
+company = "Databricks"
+
+[[source]]
+kind = "greenhouse"
+token = "togetherai"
+company = "Together AI"
+
+[[source]]
+kind = "greenhouse"
+token = "vercel"
+company = "Vercel"
+
+[[source]]
+kind = "greenhouse"
+token = "figma"
+company = "Figma"
+
+[[source]]
+kind = "greenhouse"
+token = "snorkelai"
+company = "Snorkel AI"
+
+[[source]]
+kind = "greenhouse"
+token = "labelbox"
+company = "Labelbox"
+
+[[source]]
+kind = "greenhouse"
+token = "sambanovasystems"
+company = "SambaNova"
+
+[[source]]
+kind = "greenhouse"
+token = "coreweave"
+company = "CoreWeave"
+
+[[source]]
+kind = "greenhouse"
+token = "cresta"
+company = "Cresta"
+
+[[source]]
+kind = "greenhouse"
+token = "apptronik"
+company = "Apptronik"
+
+[[source]]
+kind = "greenhouse"
+token = "gleanwork"
+company = "Glean"
+
+[[source]]
+kind = "greenhouse"
+token = "assemblyai"
+company = "AssemblyAI"
+
+[[source]]
+kind = "greenhouse"
+token = "arizeai"
+company = "Arize AI"
+
+[[source]]
+kind = "greenhouse"
+token = "c3iot"
+company = "C3 AI"
+
+[[source]]
+kind = "greenhouse"
+token = "nuro"
+company = "Nuro"
+
+[[source]]
+kind = "lever"
+token = "palantir"
+company = "Palantir"

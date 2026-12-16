@@ -8,6 +8,7 @@ dependencies = ["pydantic>=2.9"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+email = ["keyring>=25"]  # Windows Credential Manager; pure Python
 
 [project.scripts]
 jobpilot = "jobpilot.cli:main"

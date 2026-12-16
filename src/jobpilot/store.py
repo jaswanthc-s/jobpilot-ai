@@ -275,3 +275,32 @@ def acquire_lock(conn, name: str, owner: str, ttl: timedelta = timedelta(hours=1
 def release_lock(conn, name: str, owner: str) -> None:
     with transaction(conn):
         conn.execute("DELETE FROM locks WHERE name = ? AND owner = ?", (name, owner))
+
+
+# ---------------------------------------------------------------- discovery results
+
+def record_evaluation(conn, job_id: str, *, opt_status: str, everify_status: str, required_years, preferred_years,
+                      rank_key: str | None, rank_explanation: str | None, evidence: list[dict], source_url: str | None) -> None:
+    with transaction(conn):
+        conn.execute(
+            "UPDATE jobs SET opt_status=?, everify_status=?, required_years_min=COALESCE(required_years_min, ?), "
+            "preferred_years_min=COALESCE(preferred_years_min, ?), rank_key=?, rank_explanation=?, updated_at=? WHERE id=?",
+            (opt_status, everify_status, required_years, preferred_years, rank_key, rank_explanation, iso(), job_id),
+        )
+        for e in evidence:
+            conn.execute(
+                "INSERT INTO eligibility_evidence(job_id, topic, finding, quote, source_url, explicit, created_at) "
+                "VALUES (?,?,?,?,?,?,?)",
+                (job_id, e["topic"], e["finding"], e.get("quote"), source_url, int(e.get("explicit", True)), iso()),
+            )
+
+
+def start_source_run(conn, source: str) -> int:
+    with transaction(conn):
+        return conn.execute("INSERT INTO source_runs(source, started_at) VALUES (?,?)", (source, iso())).lastrowid
+
+
+def finish_source_run(conn, run_id: int, outcome: str, found: int = 0, new_jobs: int = 0, error: str | None = None) -> None:
+    with transaction(conn):
+        conn.execute("UPDATE source_runs SET finished_at=?, outcome=?, found=?, new_jobs=?, error=? WHERE id=?",
+                     (iso(), outcome, found, new_jobs, error, run_id))

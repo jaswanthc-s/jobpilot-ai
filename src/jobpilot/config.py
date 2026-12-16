@@ -20,6 +20,7 @@ class SearchSettings(BaseModel):
     primary_roles: list[str] = []
     related_roles: list[str] = []
     excluded_title_terms: list[str] = []
+    max_posting_age_days: int = Field(default=14, ge=1, le=365)
 
 
 class LocationSettings(BaseModel):
