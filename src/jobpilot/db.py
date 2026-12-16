@@ -251,7 +251,22 @@ CREATE TABLE settings_kv (
 );
 """
 
-MIGRATIONS = [SCHEMA_V1]
+# v2: processed job-inbox emails (metadata only; no bodies, no codes).
+SCHEMA_V2 = """
+CREATE TABLE email_events (
+    id INTEGER PRIMARY KEY,
+    message_key TEXT NOT NULL UNIQUE,   -- sha256 of sender + date + subject; never the raw id
+    received_at TEXT,
+    sender_domain TEXT,
+    category TEXT NOT NULL,
+    subject_redacted TEXT,              -- digits replaced, verification subjects dropped
+    job_id TEXT REFERENCES jobs(id),
+    action TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+"""
+
+MIGRATIONS = [SCHEMA_V1, SCHEMA_V2]
 
 
 def connect(path: str | Path) -> sqlite3.Connection:

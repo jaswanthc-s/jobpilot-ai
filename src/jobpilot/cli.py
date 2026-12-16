@@ -65,6 +65,26 @@ def main(argv: list[str] | None = None) -> int:
                     help="what confirms it, e.g. 'Greenhouse confirmation email 2026-12-16 14:55'")
     ra.add_argument("--unconfirmed", action="store_true",
                     help="you clicked submit but saw no confirmation yet")
+    ap_ = sub.add_parser("apply", help="assisted applying: pack, start, submitted, stop, question")
+    ap_.add_argument("action", choices=["pack", "start", "submitted", "stop", "question"])
+    ap_.add_argument("job_id")
+    ap_.add_argument("--evidence", help="submitted: what confirmed it (omit if nothing confirmed it yet)")
+    ap_.add_argument("--kind", default="input", help="stop: input | verification | approval | blocked | failed")
+    ap_.add_argument("--reason", help="stop: why")
+    ap_.add_argument("--text", help="question: the exact question text")
+    ap_.add_argument("--choices", help="question: options separated by |")
+    an_ = sub.add_parser("answer", help="saved application answers (never guessed)")
+    an_.add_argument("action", choices=["get", "save"])
+    an_.add_argument("question")
+    an_.add_argument("answer", nargs="?")
+    an_.add_argument("--job-id", dest="job_id")
+    an_.add_argument("--company")
+    an_.add_argument("--scope", default="global", choices=["global", "employer", "job"])
+    an_.add_argument("--category", default="general")
+    an_.add_argument("--context")
+    ib = sub.add_parser("inbox", help="match recent job emails to applications (read-only)")
+    ib.add_argument("--days", type=int, default=3)
+    sub.add_parser("scheduled-run", help="discovery + inbox + daily backup (what the 2-hour task runs)")
     jd = sub.add_parser("jd", help="job details and description (wrapped as untrusted data)")
     jd.add_argument("job_id")
     an = sub.add_parser("analysis", help="store or show a job-analyst result")
@@ -169,27 +189,53 @@ def main(argv: list[str] | None = None) -> int:
         row = store.get_job(conn, job_id)
         _out({"job_id": job_id, "new": is_new, "status": row["status"], "rank": row["rank_explanation"]})
     elif a.cmd == "record-applied":
-        from urllib.parse import urlparse
-        job = store.get_job(conn, a.job_id)
-        if job is None:
-            _out({"error": f"unknown job {a.job_id}"})
-            return 1
-        if Status(job["status"]) == Status.RESUME_APPROVED:
-            store.transition(conn, a.job_id, Status.READY_TO_APPLY, actor="owner")
-        chk = artifacts.upload_check(conn, settings.data_dir, a.job_id)
-        if not chk.ok:
-            _out({"ok": False, "problems": chk.problems})
+        from . import apply as ap
+        try:
+            st = ap.start(conn, settings, a.job_id)
+            res = ap.submitted(conn, settings, a.job_id, None if a.unconfirmed else a.evidence)
+        except (ap.ApplyError, store.TransitionError, store.DuplicateSubmissionError) as e:
+            _out({"ok": False, "error": str(e)})
             return 2
-        store.transition(conn, a.job_id, Status.APPLYING, actor="owner", evidence="applied by hand")
-        domain = urlparse(job["official_apply_url"] or "").netloc or None
-        app_id = store.start_application(conn, a.job_id, domain)
-        artifacts.keep_submitted_copy(settings.data_dir, a.job_id, chk.path)
-        conf = None if a.unconfirmed else {"evidence": a.evidence, "by": "owner, manual submission"}
-        status = store.mark_submitted(conn, app_id, conf)
         if a.unconfirmed:
             store.add_note(conn, a.job_id, f"owner: {a.evidence}", actor="owner")
-        _out({"ok": True, "job_id": a.job_id, "status": status, "resume_sha256": chk.sha256,
-              "uploaded_file": chk.path.name})
+        _out({"ok": True, **res, "resume_sha256": st["sha256"]})
+    elif a.cmd == "apply":
+        from . import apply as ap
+        try:
+            if a.action == "pack":
+                _out(ap.pack(conn, settings, a.job_id))
+            elif a.action == "start":
+                _out(ap.start(conn, settings, a.job_id))
+            elif a.action == "submitted":
+                _out(ap.submitted(conn, settings, a.job_id, a.evidence))
+            elif a.action == "stop":
+                _out(ap.stop(conn, a.job_id, a.reason or "stopped", a.kind))
+            elif a.action == "question":
+                _out(ap.open_question(conn, a.job_id, a.text, a.choices.split("|") if a.choices else None))
+        except (ap.ApplyError, store.TransitionError, store.DuplicateSubmissionError) as e:
+            _out({"ok": False, "error": str(e)})
+            return 2
+    elif a.cmd == "answer":
+        from . import answers
+        if a.action == "get":
+            job = store.get_job(conn, a.job_id)
+            r = answers.lookup(conn, question=a.question, job_id=a.job_id, company=job["company"] if job else "",
+                               context_note=a.context)
+            _out(r.__dict__)
+            return 0 if r.answer is not None and not r.needs_confirmation else 3
+        answers.save_answer(conn, question=a.question, answer=a.answer, scope=a.scope,
+                            scope_key=a.job_id or a.company or "", category=a.category, context_note=a.context)
+        _out({"saved": True, "scope": a.scope})
+    elif a.cmd == "inbox":
+        from . import email_inbox, inbox
+        from datetime import timedelta
+        r = inbox.process(conn, email_inbox.fetch_recent(timedelta(days=a.days)))
+        _out(r.__dict__)
+    elif a.cmd == "scheduled-run":
+        from . import scheduler
+        r = scheduler.run(conn, settings)
+        _out({k: v for k, v in r.items() if k != "trace"})
+        return 0 if r["ok"] else 1
     elif a.cmd in ("jd", "analysis", "resume"):
         return _resume_cmds(a, conn, settings)
     elif a.cmd == "backup":

@@ -21,6 +21,15 @@ jobpilot init
 pytest
 ```
 
+## Every 2 hours (Windows Task Scheduler)
+`powershell -ExecutionPolicy Bypass -File scripts\install_schedule.ps1` registers the task (runs while you are
+signed in; a missed run happens once when the laptop wakes). Results: `data\logs\runs.jsonl`.
+Remove it with `scripts\uninstall_schedule.ps1`. No Claude usage.
+
+## Applying
+In Claude Code: "apply to JOB-…". The `apply-job` Skill fills the form in Chrome with Claude in Chrome, stops for
+sign-in, CAPTCHA and unknown answers, and shows you everything before Submit.
+
 ## Commands
 
 | Command | What it does |
@@ -39,6 +48,10 @@ pytest
 | `jobpilot linkedin-searches` | Print your two LinkedIn search links |
 | `jobpilot email setup` / `jobpilot email test` | Save the app password to Credential Manager / test read-only access |
 | `jobpilot record-applied JOB-… --evidence "…" [--unconfirmed]` | Record an application you submitted yourself (keeps the uploaded copy) |
+| `jobpilot apply start / pack / submitted / stop / question JOB-…` | Assisted application lifecycle (used by the `apply-job` Skill) |
+| `jobpilot answer get "question" --job-id JOB-…` / `answer save …` | Saved application answers; unknown answers are asked, never guessed |
+| `jobpilot inbox [--days N]` | Match recent job emails to applications (read-only) |
+| `jobpilot scheduled-run` | Discovery + inbox + daily backup (what the 2-hour task runs) |
 | `jobpilot jd JOB-…` | Job details; description wrapped as untrusted data |
 | `jobpilot analysis save JOB-… FILE` / `show JOB-…` | Store or show the job-analyst result (P1/P2/P3, fit check) |
 | `jobpilot resume facts` | Fact ids, skills, claimable skills, era dates for tailoring |

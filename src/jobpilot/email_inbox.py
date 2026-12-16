@@ -29,9 +29,10 @@ ATS_SENDER_DOMAINS = (
 
 CATEGORY_RULES = [
     ("verification", re.compile(r"\b(verify|verification|confirm your (email|account)|activation|one[- ]time|security code|passcode)\b", re.I)),
-    ("interview", re.compile(r"\b(interview|schedule a (call|chat)|availability|next steps?|phone screen|onsite)\b", re.I)),
     ("rejection", re.compile(r"\b(not (to )?(move|moving) forward|other candidates|unfortunately|regret to inform|position has been filled)\b", re.I)),
+    ("interview", re.compile(r"\b(interview|phone screen|schedule a (call|chat)|onsite)\b", re.I)),
     ("confirmation", re.compile(r"\b(application (received|submitted|confirmation)|thank(s| you) for (applying|your application|your interest)|we('ve| have) received your application)\b", re.I)),
+    ("interview", re.compile(r"\b(your availability|next steps? (in|of) the (process|interview))\b", re.I)),
     ("job_alert", re.compile(r"\b(job alert|new jobs?|jobs? (for|matching) you|recommended jobs?)\b", re.I)),
 ]
 CODE = re.compile(r"(?<!\d)(\d{6}|\d{4}|\d{8})(?!\d)")

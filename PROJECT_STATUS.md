@@ -1,6 +1,6 @@
 # Project status
 
-**Current phase:** 3 (resume pipeline) done; tested on one real job. Updated 2026-12-16.
+**Current phase:** 4 (assisted applying + schedule) built; first application recorded. Updated 2026-12-16.
 
 ## Completed
 - Phase 0 review and Phase 1 foundation (see ADR 0001).
@@ -24,6 +24,10 @@
   deterministic truth checks (fact citations, numbers, tools per role, era dates, claimable skills, years claim,
   AI-sounding phrases) and layout checks (one page, fill, orphans, one-line skill rows, PDF text round trip);
   approve / revise (max 2) / hold; approved copy pinned as `Jaswanth_<Company>.pdf` and returned by upload-check.
+- Phase 4: `apply-job` Skill (Claude in Chrome fills, you submit), application lifecycle commands, saved-answer
+  lookup, Input Center questions; inbox matcher (confirmation emails mark unconfirmed submissions APPLIED;
+  interviews and rejections become Input Center items); `scheduled-run` + Task Scheduler script for every 2 hours;
+  `record-applied` for applications you submit by hand; resume PDFs open from the dashboard.
 - First real run: Databricks Forward Deployed Engineer (Dallas listed). v1 revised for one stretched verb, v2 approved (87).
 
 ## Test results
@@ -43,7 +47,9 @@ Live run against all 50 startup boards: 50/50 sources OK.
 | Email reader | Verified with a fake mail server; needs your app password for a live test |
 | Dashboard | Verified by tests (cloud) |
 | Resume pipeline | Verified by tests + one real job (cloud) |
-| Applying, scheduling | Not implemented |
+| Assisted applying | Built and tested with fakes; first live use pending |
+| 2-hour schedule | Script ready; install on laptop pending |
+| Inbox matching | Verified by tests; live after schedule install |
 
 ## Blockers needing your input
 - Claimable skills (tools you can discuss in an interview that are not in a fact), e.g. Java, BigQuery.
@@ -51,8 +57,8 @@ Live run against all 50 startup boards: 50/50 sources OK.
 - Education dates; LinkedIn / GitHub / portfolio links.
 
 ## Next step
-Phase 4: assisted applying with Claude in Chrome (review before submit), then the 2-hour Windows schedule,
-remaining source adapters (Salesforce, Walmart, YC, Apple) and alert-email intake.
+Install the schedule, first assisted application, then remaining source adapters (Salesforce, Walmart, YC, Apple),
+alert-email intake (Microsoft, Google, Meta, Wellfound, LinkedIn alerts) and Drive backup.
 
 ## Known limitations
 - Unattended runs only while the laptop is awake.

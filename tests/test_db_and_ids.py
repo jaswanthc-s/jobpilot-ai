@@ -14,7 +14,8 @@ def test_schema_version_and_restart_persistence(tmp_path):
     jid = store.insert_job(c, make_job())
     c.close()
     c2 = connect(path)  # simulated restart
-    assert c2.execute("PRAGMA user_version").fetchone()[0] == 1
+    from jobpilot.db import MIGRATIONS
+    assert c2.execute("PRAGMA user_version").fetchone()[0] == len(MIGRATIONS)
     assert store.get_job(c2, jid)["status"] == "DISCOVERED"
 
 
